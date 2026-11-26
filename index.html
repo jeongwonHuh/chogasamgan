@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초가삼간</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+:root{
+  --r:#C0392B;--rl:rgba(192,57,43,0.08);
+  --g:#2D6A4F;--gl:rgba(45,106,79,0.08);
+  --y:#C9A84C;--yl:rgba(201,168,76,0.10);
+  --bg:#F5EFE6;--dk:#1A1A18;--mu:#7A7268;
+  --bd:#E8DFD0;--wh:#FDFAF5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--dk);}
+
+/* NAV — static, flow 안에 */
+.nav{background:rgba(26,26,24,0.97);border-bottom:1px solid rgba(255,255,255,0.08);}
+.nav-top{display:flex;align-items:center;padding:0 20px;height:48px;}
+.brand{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:var(--y);
+  display:flex;align-items:center;gap:8px;cursor:pointer;}
+.brand small{font-size:11px;color:rgba(201,168,76,0.5);font-weight:400;}
+.brand span{font-size:11px;color:var(--y);opacity:0.8;}
+.nav-tabs{display:flex;overflow-x:auto;border-top:1px solid rgba(255,255,255,0.07);}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.ntab{padding:9px 14px;font-size:12px;font-weight:500;white-space:nowrap;
+  color:rgba(255,255,255,0.4);cursor:pointer;border-bottom:2px solid transparent;
+  flex-shrink:0;user-select:none;}
+.ntab:hover{color:rgba(255,255,255,0.8);}
+.ntab.on{color:var(--y);border-bottom-color:var(--y);font-weight:700;}
+
+/* VIEWS */
+.view{display:none;padding:20px 20px 60px;max-width:680px;margin:0 auto;}
+.view.on{display:block;}
+
+/* headers */
+.vtag{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--r);margin-bottom:8px;}
+.vtitle{font-family:'Noto Serif KR',serif;font-size:clamp(22px,5vw,30px);
+  font-weight:700;line-height:1.3;margin-bottom:6px;}
+.vdesc{font-size:13px;color:var(--mu);line-height:1.7;margin-bottom:24px;}
+
+/* cards */
+.card{background:#fff;border:1.5px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:12px;}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--dk);}
+
+/* inputs */
+.fi{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:9px;
+  font-size:14px;font-family:inherit;color:var(--dk);background:#fff;
+  transition:border-color 0.2s;}
+.fi:focus{outline:none;border-color:var(--r);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fl{font-size:11px;font-weight:600;color:var(--mu);margin-bottom:4px;}
+.funit{font-size:10px;color:var(--mu);}
+.fi-num{width:100%;border:none;outline:none;font-size:20px;font-weight:700;
+  font-family:'Noto Serif KR',serif;color:var(--dk);background:transparent;}
+.fcard{background:var(--bg);border-radius:9px;padding:12px 14px;}
+
+/* platform chips */
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.pc{padding:5px 12px;border-radius:100px;border:1.5px solid var(--bd);
+  font-size:12px;color:var(--mu);cursor:pointer;user-select:none;background:#fff;}
+.pc.on{background:var(--r);border-color:var(--r);color:#fff;font-weight:500;}
+
+/* house cards */
+.hcard{background:#fff;border:1.5px solid var(--bd);border-radius:14px;
+  margin-bottom:12px;overflow:hidden;}
+.hc-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;}
+.hc-num{width:30px;height:30px;border-radius:9px;background:var(--r);color:#fff;
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hc-info{flex:1;}
+.hc-title{font-size:14px;font-weight:700;}
+.hc-meta{font-size:11px;color:var(--mu);margin-top:2px;display:flex;align-items:center;gap:6px;}
+.pill{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:600;}
+.pill-y{background:var(--yl);color:#8A6E1A;}
+.pill-safe{background:var(--gl);color:var(--g);}
+.pill-warn{background:rgba(201,168,76,0.12);color:#8A6E1A;}
+.pill-danger{background:var(--rl);color:var(--r);}
+.pill-none{background:var(--bd);color:var(--mu);}
+.hc-btn{background:none;border:none;color:var(--bd);font-size:16px;cursor:pointer;padding:4px;}
+.hc-btn:hover{color:var(--r);}
+
+/* house inner tabs */
+.htabs{display:flex;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);}
+.htab{flex:1;padding:9px 4px;text-align:center;font-size:12px;font-weight:500;
+  color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.htab.on{color:var(--r);border-bottom-color:var(--r);font-weight:700;}
+.hpanel{display:none;padding:16px;}
+.hpanel.on{display:block;}
+
+/* risk calc */
+.rbox{border-radius:10px;padding:14px;margin-bottom:10px;}
+.rbox.safe{background:var(--gl);border:1px solid rgba(45,106,79,0.2);}
+.rbox.warn{background:var(--yl);border:1px solid rgba(201,168,76,0.25);}
+.rbox.danger{background:var(--rl);border:1px solid rgba(192,57,43,0.2);}
+.rbox.empty{background:var(--bg);border:1px solid var(--bd);}
+.rbar-wrap{height:7px;background:rgba(0,0,0,0.07);border-radius:4px;overflow:hidden;margin:8px 0;}
+.rbar{height:100%;border-radius:4px;transition:width 0.5s;}
+.rtxt{font-size:12px;line-height:1.6;}
+.ri{font-size:12px;display:flex;gap:6px;margin-top:4px;}
+.ri b{color:inherit;flex-shrink:0;}
+
+/* total cost */
+.tcost{background:var(--dk);border-radius:9px;padding:12px;margin:10px 0;}
+.tcrow{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);}
+.tcrow span:first-child{color:rgba(255,255,255,0.5);}
+.tcrow span:last-child{color:#fff;font-weight:600;}
+.tctotal{display:flex;justify-content:space-between;font-size:14px;font-weight:700;
+  padding-top:8px;margin-top:4px;}
+
+/* checklist */
+.csec{font-size:11px;font-weight:700;letter-spacing:0.07em;color:var(--mu);
+  margin:12px 0 6px;text-transform:uppercase;}
+.ci{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;
+  margin-bottom:5px;cursor:pointer;border:1.5px solid transparent;background:var(--bg);}
+.ci:hover{border-color:rgba(45,106,79,0.25);}
+.ci.done{background:var(--gl);border-color:rgba(45,106,79,0.2);}
+.cbox{width:20px;height:20px;border-radius:5px;border:2px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  flex-shrink:0;margin-top:1px;}
+.ci.done .cbox{background:var(--g);border-color:var(--g);color:#fff;}
+.clabel{font-size:13px;font-weight:500;flex:1;line-height:1.4;}
+.ci.done .clabel{text-decoration:line-through;color:var(--mu);}
+.ctip{font-size:11px;color:var(--mu);margin-top:2px;line-height:1.5;}
+.cwarn{font-size:11px;color:var(--r);font-weight:500;margin-top:2px;}
+.cprog{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cpbar{flex:1;height:6px;background:var(--bd);border-radius:3px;overflow:hidden;}
+.cpfill{height:100%;background:linear-gradient(90deg,var(--r),var(--y));border-radius:3px;transition:width 0.4s;}
+
+/* policy */
+.pcard{background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:8px;}
+.pcard-head{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+.pcard-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);}
+.pcard.open .pcard-body{display:block;}
+.ptog{color:var(--mu);font-size:13px;flex-shrink:0;transition:transform 0.3s;}
+.pcard.open .ptog{transform:rotate(180deg);}
+
+/* memo */
+.memobox{width:100%;min-height:90px;padding:11px 13px;border:1.5px solid var(--bd);
+  border-radius:9px;font-size:13px;font-family:inherit;resize:vertical;
+  background:var(--bg);line-height:1.6;}
+.memobox:focus{outline:none;border-color:var(--y);}
+.star{font-size:22px;cursor:pointer;filter:grayscale(1);opacity:0.3;}
+.star.on{filter:none;opacity:1;}
+
+/* compare */
+.crow{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.ckey{width:88px;flex-shrink:0;font-size:11px;color:var(--mu);}
+.ccells{display:flex;flex:1;gap:6px;}
+.ccell{flex:1;padding:9px 8px;background:#fff;border-radius:7px;font-size:12px;
+  text-align:center;border:1.5px solid var(--bd);font-weight:500;}
+.ccell.best{background:var(--gl);border-color:rgba(45,106,79,0.3);color:var(--g);}
+.ccell.worst{background:var(--rl);border-color:rgba(192,57,43,0.2);color:var(--r);}
+.cname{flex:1;padding:7px 8px;background:var(--dk);border-radius:7px;
+  font-size:11px;font-weight:700;color:var(--y);text-align:center;}
+
+/* wish items */
+.wi{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;
+  margin-bottom:6px;cursor:pointer;border:1.5px solid var(--bd);background:var(--bg);}
+.wi:hover{border-color:rgba(45,106,79,0.25);}
+.wi.done{background:var(--gl);border-color:rgba(45,106,79,0.2);}
+.wi.hard{border-color:rgba(192,57,43,0.2);background:rgba(192,57,43,0.03);}
+.wi.hard.done{background:var(--gl);border-color:rgba(45,106,79,0.3);}
+.wbox{width:20px;height:20px;border-radius:5px;border:2px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+  flex-shrink:0;margin-top:1px;}
+.wi.done .wbox{background:var(--g);border-color:var(--g);color:#fff;}
+.wlabel{font-size:13px;font-weight:600;color:var(--dk);line-height:1.4;}
+.wi.done .wlabel{text-decoration:line-through;color:var(--mu);}
+.wsub{font-size:11px;color:var(--mu);margin-top:2px;line-height:1.5;}
+.wmust{color:var(--r)!important;font-weight:500;}
+
+/* ibox */
+.ib{border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.6;margin-bottom:12px;}
+.ib-y{background:var(--yl);border:1px solid rgba(201,168,76,0.25);color:#8A6E1A;}
+.ib-r{background:var(--rl);border:1px solid rgba(192,57,43,0.2);color:var(--r);}
+.ib-g{background:var(--gl);border:1px solid rgba(45,106,79,0.2);color:var(--g);}
+
+/* btn */
+.btn{width:100%;padding:13px;border-radius:9px;font-size:14px;font-weight:600;
+  font-family:inherit;border:none;cursor:pointer;margin-top:8px;}
+.btn-r{background:var(--r);color:#fff;}
+.btn-r:hover{background:#a93226;}
+
+/* empty */
+.empty{text-align:center;padding:50px 20px;color:var(--mu);}
+.empty .ei{font-size:44px;margin-bottom:14px;}
+
+/* url btn */
+.url-btn{font-size:11px;color:var(--y);text-decoration:none;padding:3px 8px;
+  background:var(--yl);border-radius:5px;}
+
+/* 플랫폼 바로가기 */
+.plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.plat{display:block;text-align:center;padding:11px 4px;border-radius:10px;background:var(--bg);
+  border:1.5px solid var(--bd);text-decoration:none;color:var(--dk);font-size:12px;font-weight:600;}
+.plat:hover{border-color:var(--r);color:var(--r);}
+.plat small{display:block;font-size:10px;font-weight:400;color:var(--mu);margin-top:2px;}
+/* 예산 */
+.bud-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.autotag{font-size:9px;font-weight:600;padding:1px 6px;border-radius:100px;background:var(--yl);
+  color:#8A6E1A;margin-left:4px;vertical-align:middle;}
+.gap{font-size:11px;margin-top:3px;font-weight:600;}
+.gap.ok{color:var(--g);} .gap.over{color:var(--r);}
+.bud-sum{font-size:12px;color:var(--mu);margin-top:6px;}
+.pill-ok{background:var(--gl);color:var(--g);}
+.pill-ck{background:var(--yl);color:#8A6E1A;}
+.pill-no{background:var(--rl);color:var(--r);}
+.rsn{font-size:12px;line-height:1.9;margin-bottom:8px;}
+.rsn div{display:flex;gap:6px;}
+.psel{width:100%;padding:8px 6px;border:none;outline:none;font-size:15px;font-weight:700;font-family:inherit;background:transparent;color:var(--dk);}
+.cmp-wrap{overflow-x:auto;border:1.5px solid var(--bd);border-radius:12px;background:#fff;}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;table-layout:fixed;}
+table.cmp th.l{width:92px;}
+table.cmp th,table.cmp td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:center;min-width:120px;vertical-align:middle;}
+table.cmp th.l,table.cmp td.l{position:sticky;left:0;z-index:2;background:#FDFAF5;text-align:left;min-width:92px;max-width:92px;font-size:11px;color:var(--mu);font-weight:600;border-right:1px solid var(--bd);}
+table.cmp th.ch{vertical-align:top;background:#fff;padding:10px 8px;}
+table.cmp tr.sec td{background:var(--dk);color:var(--y);font-weight:700;font-size:11px;text-align:left;padding:6px 10px;letter-spacing:.04em;}
+table.cmp td.best{background:var(--gl);color:var(--g);font-weight:700;}
+table.cmp td.worst{background:var(--rl);color:var(--r);font-weight:700;}
+.cmp-ph{width:100%;aspect-ratio:4/3;border-radius:8px;background:var(--bg);border:1px solid var(--bd);overflow:hidden;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:11px;}
+.cmp-ph img{width:100%;height:100%;object-fit:cover;}
+.cmp-nm{font-size:13px;font-weight:700;margin-bottom:4px;}
+.cmp-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;}
+#v-compare.view{max-width:1100px;}
+.fi-num::placeholder,.fi::placeholder{color:#CFC6B8;font-weight:400;}
+.oc{padding:6px 12px;border-radius:100px;border:1.5px solid var(--bd);font-size:12px;color:var(--mu);cursor:pointer;user-select:none;background:#fff;}
+.oc.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600;}
+.ogrp{font-size:11px;font-weight:700;color:var(--mu);margin:10px 0 6px;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;}
+.pth{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg);border:1.5px solid var(--bd);}
+.pth img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;}
+.pth button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:12px;cursor:pointer;}
+.pth.bad{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mu);text-align:center;}
+.pth.bad::after{content:'불러올 수 없음';}
+.pth .lk{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.55);border-radius:6px;padding:0 4px;}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:flex;align-items:center;justify-content:center;cursor:zoom-out;}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:8px;}
+.sample-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;background:#EEE;color:#555;border:1px dashed #999;}
+.ptable{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 10px;}
+.ptable td,.ptable th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;}
+.ptable th{color:var(--mu);font-weight:600;font-size:11px;}
+.mini-btn{border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.mini-btn:hover{background:var(--gl);}
+@media(max-width:480px){.row2,.bud-row{grid-template-columns:1fr;}.plat-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-top">
+    <div class="brand" onclick="go('list')">
+      초가삼간 <small>初家三年</small>
+      <span>처음 집 잘 구하면 3년은 간다</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="ntab on" id="nt-list" onclick="go('list')">🏠 집 목록</div>
+    <div class="ntab" id="nt-checklist" onclick="go('checklist')">✅ 임장 체크리스트</div>
+    <div class="ntab" id="nt-policy" onclick="go('policy')">📋 정책 지원</div>
+    <div class="ntab" id="nt-calc" onclick="go('calc')">🧮 계산기</div>
+    <div class="ntab" id="nt-compare" onclick="go('compare')">⚖️ 집 비교</div>
+    <div class="ntab" id="nt-mywish" onclick="go('mywish')">🌟 내 조건</div>
+  </div>
+</div>
+
+<!-- ===== 집 목록 ===== -->
+<div class="view on" id="v-list">
+  <div style="padding-top:20px;">
+    <div class="vtag">초가삼간 · 판단 도구</div>
+    <div class="vtitle">이 집, 계약해도 될까?</div>
+    <div class="vdesc">여러 부동산 앱에서 찾은 집 링크를 추가하면<br>위험도 계산 + 임장 체크리스트가 만들어집니다</div>
+
+    <!-- 1) 플랫폼 바로가기 -->
+    <div class="card">
+      <h3>🔗 집 구하러 가기 <span style="font-size:11px;font-weight:400;color:var(--mu);">누르면 새 창으로 열려요</span></h3>
+      <div class="plat-grid" id="plat-grid"></div>
+      <div class="ib ib-y" style="margin:10px 0 0;">💡 마음에 드는 매물을 찾으면 주소창의 링크를 복사해서 아래 '집 추가'에 붙여 넣으세요. 어느 앱인지 자동으로 알아봅니다.</div>
+    </div>
+
+    <!-- 2) 내 예산 -->
+    <div class="card">
+      <h3>💰 내 예산 <span style="font-size:11px;font-weight:400;color:var(--mu);">한 번만 입력 → 모든 집에 자동 입력</span></h3>
+      <div class="bud-row">
+        <div class="fcard"><div class="fl">보증금 <span class="funit">만원</span></div><input class="fi-num" id="bd-deposit" type="number" placeholder="1000" oninput="saveBudget()"></div>
+        <div class="fcard"><div class="fl">월세 <span class="funit">만원 (전세면 0)</span></div><input class="fi-num" id="bd-monthly" type="number" placeholder="55" oninput="saveBudget()"></div>
+        <div class="fcard"><div class="fl">관리비 <span class="funit">만원</span></div><input class="fi-num" id="bd-mgmt" type="number" placeholder="5" oninput="saveBudget()"></div>
+        <div class="fcard"><div class="fl">공과금 <span class="funit">만원 (전기·가스·수도·인터넷 등)</span></div><input class="fi-num" id="bd-util" type="number" placeholder="15" oninput="saveBudget()"></div>
+      </div>
+      <div class="bud-sum" id="bd-sum">예산을 입력하면 집마다 '예산 대비 얼마나 차이 나는지'가 보여요.</div>
+      <div class="ib ib-g" style="margin:10px 0 0;">✅ 예산은 새로 추가하는 집에 미리 채워지고, 이미 있는 집도 비어 있는 칸은 채워집니다. 집마다 실제 금액을 직접 고치면 그 칸은 내가 쓴 값이 우선이에요.</div>
+    </div>
+
+    <!-- 3) 집 추가 -->
+    <div class="card">
+      <h3>🏠 집 추가</h3>
+      <div class="fl">매물 링크 (URL)</div>
+      <div style="display:flex;gap:8px;">
+        <input class="fi" id="new-url" placeholder="직방·다방 등의 매물 링크를 붙여 넣으세요" style="flex:1;" type="url" onkeydown="if(event.key==='Enter')addHouse()">
+        <button class="btn btn-r" style="width:auto;padding:11px 20px;margin-top:0;" onclick="addHouse()">+ 추가</button>
+      </div>
+      <div class="ib ib-g" style="margin:10px 0 0;">✅ 플랫폼과 매물번호는 링크에서 알아서 채워져요. 나머지는 집 카드의 <b>🏷️ 정보</b> 탭에서 <b>'링크로 자동 채우기'</b>를 쓰거나 직접 적으세요. 링크가 없으면 비워 두고 추가해도 돼요.</div>
+    </div>
+    <div id="hlist"></div>
+    <div class="empty" id="hempty">
+      <div class="ei">🏡</div>
+      <p>아직 추가한 집이 없어요.<br>위에서 집을 추가해 보세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 임장 체크리스트 ===== -->
+<div class="view" id="v-checklist">
+  <div style="padding-top:20px;">
+    <div class="vtag">임장 체크리스트</div>
+    <div class="vtitle">집 보러 갈 때<br>이것만 확인하세요</div>
+    <div class="vdesc">집을 추가하면 집별로 체크가 저장됩니다</div>
+    <div class="cprog"><div class="cpbar"><div class="cpfill" id="scl-bar" style="width:0%"></div></div>
+      <span style="font-size:12px;font-weight:600;color:var(--r);" id="scl-txt">0/32</span></div>
+    <div id="scl-wrap"></div>
+  </div>
+</div>
+
+<!-- ===== 정책 지원 ===== -->
+<div class="view" id="v-policy">
+  <div style="padding-top:20px;">
+    <div class="vtag">정책 지원</div>
+    <div class="vtitle">내가 받을 수 있는<br>지원이 있어요</div>
+    <div class="ib ib-y">💡 2026년 기준. 소득·재산 기준은 매년 바뀌므로 공식 사이트에서 반드시 확인하세요.</div>
+    <div id="prof-wrap"></div>
+    <div id="policy-sum"></div>
+    <div id="policy-wrap"></div>
+    <div class="ib ib-r">⚠️ 법률·금융 자문이 아닙니다.</div>
+  </div>
+</div>
+
+<!-- ===== 계산기 ===== -->
+<div class="view" id="v-calc">
+  <div style="padding-top:20px;">
+    <div class="vtag">계산기</div>
+    <div class="vtitle">숫자로 판단하기</div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px;font-weight:700;margin-bottom:12px;">🔴 근저당 위험도 계산</div>
+      <div class="ib ib-y">💡 등기부등본 을구(근저당권) 항목에서 금액 확인 → 700원 인터넷 등기소(iros.go.kr)</div>
+      <div class="row2" style="margin-bottom:8px;">
+        <div class="fcard"><div class="fl">내 보증금 <span class="funit">만원</span></div><input class="fi-num" id="sa-dep" type="number" placeholder="5000" oninput="saCalc()"></div>
+        <div class="fcard"><div class="fl">근저당 합계 <span class="funit">만원</span></div><input class="fi-num" id="sa-mort" type="number" placeholder="0" oninput="saCalc()"></div>
+        <div class="fcard"><div class="fl">집값(매매가) <span class="funit">만원</span></div><input class="fi-num" id="sa-val" type="number" placeholder="25000" oninput="saCalc()"></div>
+        <div class="fcard"><div class="fl">월세 <span class="funit">만원 (전세면 0)</span></div><input class="fi-num" id="sa-mon" type="number" placeholder="0" oninput="saCalc()"></div>
+      </div>
+      <div id="sa-result"><div class="rbox empty"><span style="color:var(--mu);font-size:13px;">숫자를 입력하면 판단이 나옵니다</span></div></div>
+    </div>
+    <div class="card" style="margin-top:4px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px;">🟡 버팀목 대출 월 이자 계산</div>
+      <div class="ib ib-y">💡 1억 대출, 금리 2.1% → 월 이자 약 17만원. 시중 4.5% 대비 연 약 280만원 절감.</div>
+      <div class="row2" style="margin-bottom:8px;">
+        <div class="fcard"><div class="fl">대출금 <span class="funit">만원</span></div><input class="fi-num" id="btm-amt" type="number" placeholder="10000" oninput="btmCalc()"></div>
+        <div class="fcard"><div class="fl">금리 <span class="funit">% (2천만↓:1.8, ~4천:2.1, ~5천:2.4)</span></div><input class="fi-num" id="btm-rate" type="number" placeholder="2.1" step="0.1" oninput="btmCalc()"></div>
+      </div>
+      <div id="btm-result"><div class="rbox empty"><span style="color:var(--mu);font-size:13px;">금액과 금리를 입력하세요</span></div></div>
+    </div>
+    <div class="card" style="margin-top:4px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px;">🟡 월세 vs 전세 비교</div>
+      <div class="row2" style="margin-bottom:8px;">
+        <div class="fcard"><div class="fl">전세 보증금 <span class="funit">만원</span></div><input class="fi-num" id="je-jd" type="number" placeholder="15000" oninput="jeCalc()"></div>
+        <div class="fcard"><div class="fl">월세 보증금 <span class="funit">만원</span></div><input class="fi-num" id="je-md" type="number" placeholder="1000" oninput="jeCalc()"></div>
+        <div class="fcard"><div class="fl">월 임대료 <span class="funit">만원</span></div><input class="fi-num" id="je-mr" type="number" placeholder="55" oninput="jeCalc()"></div>
+        <div class="fcard"><div class="fl">전세 금리 <span class="funit">%</span></div><input class="fi-num" id="je-rt" type="number" placeholder="2.4" step="0.1" oninput="jeCalc()"></div>
+      </div>
+      <div id="je-result"><div class="rbox empty"><span style="color:var(--mu);font-size:13px;">숫자를 입력하세요</span></div></div>
+    </div>
+    <div class="ib ib-r" style="margin-top:4px;">⚠️ 계산 결과는 참고용입니다. 법률·금융 자문 아님.</div>
+  </div>
+</div>
+
+<!-- ===== 집 비교 ===== -->
+<div class="view" id="v-compare">
+  <div style="padding-top:20px;">
+    <div class="vtag">비교</div>
+    <div class="vtitle">한눈에 비교하기</div>
+    <div id="compare-wrap"></div>
+  </div>
+</div>
+
+<!-- ===== 내 조건 ===== -->
+<div class="view" id="v-mywish">
+  <div style="padding-top:20px;">
+    <div class="vtag">내 조건</div>
+    <div class="vtitle">내가 원하는 집<br>기준 목록</div>
+    <div class="ib ib-r">🔴 절대 조건이 하나라도 충족 안 되면 패스 — 타협하다 나중에 꼭 후회해요</div>
+
+    <div class="card"><h3>💰 예산 조건</h3>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">전세: 보증금 3억 미만</div><div class="wsub">버팀목 대출(수도권 한도) + HUG 가입 모두 가능</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">월세: 보증금 1억 미만</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">전세: 월 총 비용 50만원 이하 (대출이자+관리비+공과금)</div><div class="wsub">버팀목 1억 2.1% → 월 이자 약 17만원</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">월세: 월 총 비용 90만원 이하 (월세+관리비+공과금)</div></div></div>
+    </div>
+
+    <div class="card"><h3>🏠 집 조건 (🔴 = 절대 조건)</h3>
+      <div class="wi hard" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">2층 이상 지상층 (1층·반지하 절대 X)</div><div class="wsub wmust">🔴 절대 조건</div></div></div>
+      <div class="wi hard" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">건축 연도 10년 이내 (2015년 이후)</div><div class="wsub wmust">🔴 절대 조건</div></div></div>
+      <div class="wi hard" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">화장실 깨끗 + 가능하면 샤워실·변기 분리형</div><div class="wsub wmust">🔴 절대 조건 — 사진 먼저 보고, 현장 확인 필수</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">전입신고 가능</div><div class="wsub">"전입신고 하지 말아달라"고 하면 무조건 거절</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">위반건축물 아닐 것</div><div class="wsub">건축물대장(정부24 무료). 위반 시 HUG·대출 불가</div></div></div>
+    </div>
+
+    <div class="card"><h3>📦 옵션 체크</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">에어컨</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">냉장고</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">세탁기</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">가스레인지/인덕션</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">전자레인지</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">책상·의자</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">옷장</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">신발장</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">싱크대</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div class="wlabel">침대/매트리스</div></div>
+        <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">인터넷 (관리비 포함 여부 확인)</div><div class="wsub">포함이면 월 2~3만원 절약</div></div></div>
+      </div>
+    </div>
+
+    <div class="card"><h3>🛡️ 계약 안전 조건</h3>
+      <div class="wi hard" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">전세: HUG 보증보험 + 버팀목 대출 가능 조건</div><div class="wsub wmust">🔴 절대 조건 — (보증금+근저당)÷집값 ≤ 90%</div></div></div>
+      <div class="wi" onclick="tw(this)"><div class="wbox"></div><div><div class="wlabel">근저당 안전 범위: (보증금+근저당) ÷ 집값 ≤ 50%</div><div class="wsub">50% 이하 ✅ 안전 / 70% 이하 ⚠️ 주의 / 초과 🚨 위험</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── 뷰 전환 ──
+function go(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(el=>el.classList.remove('on'));
+  document.getElementById('v-'+v).classList.add('on');
+  document.getElementById('nt-'+v).classList.add('on');
+  if(v==='checklist') renderSCL();
+  if(v==='policy') renderPolicy();
+  if(v==='compare') renderCompare();
+  window.scrollTo(0,0);
+}
+
+// ── 집 데이터 ──
+let houses=[], newPf='';
+
+// ── 연결할 부동산 플랫폼 (여기에 한 줄 추가하면 버튼·선택칩·자동인식이 같이 늘어요) ──
+// host: 붙여넣은 주소에 이 글자가 들어 있으면 그 플랫폼으로 자동 선택
+const PLATFORMS=[
+  {key:'zigbang', name:'직방',        sub:'원룸·오피스텔', url:'https://www.zigbang.com',  host:'zigbang'},
+  {key:'dabang',  name:'다방',        sub:'원룸·투룸',     url:'https://www.dabangapp.com',host:'dabangapp'},
+  {key:'peterpan',name:'피터팬',      sub:'직거래 좋은방', url:'https://www.peterpanz.com',host:'peterpanz'},
+  {key:'naver',   name:'네이버 부동산',sub:'가장 많은 매물',url:'https://land.naver.com',   host:'naver.com'},
+  {key:'hogang',  name:'호갱노노',    sub:'실거래가·후기', url:'https://hogangnono.com',   host:'hogangnono'},
+  {key:'gobang',  name:'고방',        sub:'고시원·쉐어하우스',url:'https://apps.apple.com/kr/app/id1196256988',host:'gobang'},
+];
+const PFL={direct:'직접'};
+PLATFORMS.forEach(p=>PFL[p.key]=p.name);
+
+// ── 공공데이터 (지금은 가상 데이터) ──
+// 나중에 진짜 API를 연결할 때: MODE를 'real'로 바꾸고 ENDPOINT에 내 서버 주소를 넣으세요.
+// ⚠️ 인증키는 이 파일에 넣지 마세요. (파일을 보는 사람 누구나 볼 수 있어요) 서버에 숨겨 두세요.
+const PUBLIC_DATA_MODE='mock';   // 'mock'(가상) | 'real'(진짜)
+const PUBLIC_DATA_ENDPOINT='';   // 예: '/api/public-data'
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function seeded(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+function mockPublicData(addr,type){
+  const r=seeded(hashStr(addr+'|'+type));          // 같은 주소·종류면 같은 값
+  const T={오피스텔:{base:14000,dep:1000,mon:60},연립다세대:{base:16000,dep:1000,mon:50},아파트:{base:42000,dep:3000,mon:110}}[type]||{base:14000,dep:1000,mon:60};
+  const rd=v=>Math.round(v/100)*100;
+  const sales=['2026-10','2026-08','2026-05'].map(ym=>({ym,floor:2+Math.floor(r()*11),area:Math.round(18+r()*40),price:rd(T.base*(0.9+r()*0.2))}));
+  const avg=rd(sales.reduce((a,x)=>a+x.price,0)/sales.length);
+  return {sample:true,sales,salesAvg:avg,
+    rent:{deposit:rd(T.dep*(0.8+r()*0.4)),monthly:Math.round(T.mon*(0.85+r()*0.3))},
+    ledger:{year:1995+Math.floor(r()*30),floors:3+Math.floor(r()*12),violation:r()<0.15}};
+}
+async function fetchPublicData(addr,type){
+  if(PUBLIC_DATA_MODE==='real'){
+    const res=await fetch(PUBLIC_DATA_ENDPOINT+'?addr='+encodeURIComponent(addr)+'&type='+encodeURIComponent(type));
+    if(!res.ok)throw new Error('조회에 실패했어요');
+    return res.json();
+  }
+  await new Promise(r=>setTimeout(r,600)); // 조회하는 느낌
+  return mockPublicData(addr,type);
+}
+function savePubIn(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  h.addr=document.getElementById('hpaddr-'+id).value;h.btype=document.getElementById('hptype-'+id).value;sv();
+}
+async function loadPub(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  savePubIn(id);
+  if(!(h.addr||'').trim()){alert('집 주소를 입력해 주세요 (동까지)');return;}
+  const btn=document.getElementById('hpbtn-'+id);btn.disabled=true;btn.textContent='불러오는 중…';
+  try{h.pub=await fetchPublicData(h.addr.trim(),(h.btype||'오피스텔').startsWith('빌라')?'연립다세대':(h.btype||'오피스텔'));sv();renderPub(id);}
+  catch(e){document.getElementById('hpub-'+id).innerHTML=`<div class="ib ib-r">${e.message||'오류가 났어요'}</div>`;}
+  btn.disabled=false;btn.textContent='🏛 공공데이터 불러오기';
+}
+function applyPub(id){
+  const h=houses.find(h=>h.id===id);if(!h||!h.pub)return;
+  h.houseValue=h.pub.salesAvg;if(!h.sample)h.sample={};h.sample.houseValue=!!h.pub.sample;sv();
+  const el=document.getElementById('hf-'+id+'-houseValue');if(el)el.value=h.houseValue;
+  const lab=el&&el.closest('.fcard').querySelector('.fl');
+  if(lab&&h.pub.sample&&!document.getElementById('hst-'+id+'-houseValue'))lab.insertAdjacentHTML('beforeend',st(h,'houseValue'));
+  calcRisk(id);switchHTab(id,'calc');
+}
+function renderPub(id){
+  const h=houses.find(h=>h.id===id);const el=document.getElementById('hpub-'+id);
+  if(!h||!el)return;
+  if(!h.pub){el.innerHTML='';return;}
+  const p=h.pub,L=p.ledger,badge=p.sample?'<span class="sample-badge">🧪 가상 데이터</span>':'';
+  const yok=L.year>=2015;
+  let cmp='';
+  if(h.monthly>0||h.deposit>0){
+    const dm=(h.monthly||0)-p.rent.monthly, dd=(h.deposit||0)-p.rent.deposit;
+    const w=(d,u)=>d===0?'주변과 같아요':d>0?`주변보다 <b style="color:var(--r)">${N(d)}${u} 비싸요</b>`:`주변보다 <b style="color:var(--g)">${N(-d)}${u} 저렴해요</b>`;
+    cmp=`<div style="font-size:12px;line-height:1.8;">내 보증금 ${N(h.deposit||0)}만 → ${w(dd,'만')}<br>`+(h.monthly>0?`내 월세 ${N(h.monthly)}만 → ${w(dm,'만')}`:'')+`</div>`;
+  }else cmp='<div style="font-size:12px;color:var(--mu);">🧮 위험도 탭에 보증금·월세를 넣으면 주변 시세와 비교해 드려요.</div>';
+  el.innerHTML=`<div style="margin-bottom:8px;">${badge}</div>
+  <div class="card" style="padding:14px;"><h3>💰 매매 실거래가 (최근 3건)</h3>
+    <table class="ptable"><tr><th>거래월</th><th>층</th><th>면적</th><th>금액</th></tr>
+    ${p.sales.map(x=>`<tr><td>${x.ym}</td><td>${x.floor}층</td><td>${x.area}㎡</td><td>${N(x.price)}만</td></tr>`).join('')}</table>
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px;">평균 ${N(p.salesAvg)}만원</div>
+    <button class="mini-btn" onclick="applyPub(${id})">이 값을 '집값'에 넣고 위험도 보기</button></div>
+  <div class="card" style="padding:14px;"><h3>🏘️ 주변 전월세 실거래 평균</h3>
+    <div style="font-size:12px;margin-bottom:6px;">보증금 <b>${N(p.rent.deposit)}만</b> · 월세 <b>${N(p.rent.monthly)}만</b></div>${cmp}</div>
+  <div class="card" style="padding:14px;"><h3>🏢 건축물대장</h3>
+    <div style="font-size:12px;line-height:1.9;">사용승인 연도: <b>${L.year}년</b> ${yok?'✅ 2015년 이후':'⚠️ 내 조건(2015년 이후)에 안 맞아요'}<br>
+    지상 층수: <b>${L.floors}층</b><br>
+    위반건축물: ${L.violation?'<b style="color:var(--r)">🚨 해당 (HUG·대출 불가)</b>':'<b style="color:var(--g)">✅ 해당 없음</b>'}</div></div>`;
+}
+
+// ══ 매물 정보 (정보 탭) ══
+// 항목을 늘리고 싶으면 아래 INFO_SECS / OPT_GROUPS에 한 줄만 추가하세요.
+const BTYPES=['아파트','오피스텔','빌라(연립·다세대)','원룸','투룸 이상','도시형생활주택','단독·다가구','고시원·고시텔','쉐어하우스·코리빙','기숙사·하숙','기타'];
+const INFO_SECS=[
+ {t:'🏠 기본 정보',f:[
+  {k:'name',root:1,l:'집 이름 / 매물번호',t:'t',ph:'예: 직방 #12345678',full:1},
+  {k:'platform',root:1,l:'플랫폼',t:'s',o:[...PLATFORMS.map(p=>[p.key,p.name]),['direct','직접 봤음']]},
+  {k:'url',root:1,l:'매물 URL',t:'t',ph:'https://…'},
+  {k:'propName',l:'건물·단지 이름',t:'t',ph:'예: 성수 ○○오피스텔',full:1},
+  {k:'agency',l:'중개 부동산 이름',t:'t',ph:'예: ○○공인중개사사무소',full:1},
+  {k:'addr',root:1,id:'hpaddr',l:'주소 (동까지)',t:'t',ph:'예: 서울 성동구 성수동1가',full:1},
+  {k:'btype',root:1,id:'hptype',l:'건물 종류',t:'s',o:BTYPES},
+  {k:'bldUse',l:'건축물 용도 (대장 기준)',t:'s',o:['단독주택','다가구주택','다세대주택','연립주택','아파트','오피스텔','근린생활시설','기타']},
+  {k:'layout',l:'방 구조',t:'s',o:['오픈형 원룸','분리형 원룸','복층','1.5룸','투룸','쓰리룸 이상']},
+  {k:'contractArea',l:'계약면적 ㎡',t:'n',py:1,ph:'33'},
+  {k:'exArea',l:'전용면적 ㎡',t:'n',py:1,ph:'23'},
+  {k:'floor',l:'해당 층',t:'n',ph:'3'},
+  {k:'floorType',l:'층 구분',t:'s',o:['지상','반지하','지하','옥탑']},
+  {k:'totalFloors',l:'건물 전체 층수',t:'n',ph:'8'},
+  {k:'households',l:'총 세대수',t:'n',ph:'9'},
+  {k:'bath',l:'욕실 수',t:'n',ph:'1'},
+  {k:'dir',l:'방향 (거실·창 기준)',t:'s',o:['남향','남동향','남서향','동향','서향','북동향','북서향','북향']},
+  {k:'built',l:'준공 연도',t:'n',ph:'2018'},
+  {k:'heating',l:'난방',t:'s',o:['개별난방','개별 도시가스','개별 전기','중앙난방','지역난방']},
+  {k:'moveIn',l:'입주 가능일',t:'d'},
+  {k:'moveNow',l:'즉시 입주 가능',t:'c'},
+ ]},
+ {t:'🚗 주차 · 반려동물',f:[
+  {k:'parking',l:'주차',t:'s',o:['가능 (무료)','가능 (유료)','가능 (유무료 미확인)','불가']},
+  {k:'parkFee',l:'주차비 만원/월',t:'n',ph:'0'},
+  {k:'pet',l:'반려동물',t:'s',o:['가능','협의 가능','불가']},
+ ]},
+ {t:'⚖️ 법률 · 계약 안전',f:[
+  {k:'illegal',l:'위반건축물',t:'s',o:['해당 없음','해당 (위반)','확인 전']},
+  {k:'moveReg',l:'전입신고',t:'s',o:['가능','불가','확인 전']},
+  {k:'hugOk',l:'HUG 보증보험 가입',t:'s',o:['가능','불가','확인 전']},
+  {k:'prior',l:'선순위 임차인',t:'s',o:['없음','있음','확인 전']},
+  {k:'owner',l:'임대인=등기부 소유자',t:'s',o:['확인함','대리인 (위임장 필요)','미확인']},
+ ],note:'근저당(빚)은 <b>🧮 위험도</b> 탭에서 계산해요. 위반건축물은 정부24 건축물대장, 근저당·소유자는 인터넷 등기소에서 확인하세요.'},
+ {t:'🚇 교통',f:[
+  {k:'subway',l:'가까운 지하철역',t:'t',ph:'예: 성수역 2호선'},
+  {k:'subwayMin',l:'역까지 도보 (분)',t:'n',ph:'7'},
+  {k:'bus',l:'가까운 버스정류장',t:'t',ph:'예: 성수초등학교 앞'},
+  {k:'busMin',l:'정류장까지 도보 (분)',t:'n',ph:'3'},
+  {k:'commute',l:'학교·직장까지 (분)',t:'n',ph:'35'},
+ ]},
+];
+const OPT_GROUPS=[
+ ['🏢 건물 · 보안',['엘리베이터','공동현관 보안','도어락','CCTV','무인택배함','인터폰','분리수거장','베란다·발코니','테라스']],
+ ['🍳 주방',['가스레인지','인덕션','전자레인지','싱크대','식기세척기','후드']],
+ ['🧊 가전',['에어컨','냉장고','세탁기','건조기','TV','비데']],
+ ['🛋️ 가구',['침대','옷장(붙박이)','책상','의자','책장','신발장','소파','화장대']],
+];
+const LEGAL=['illegal','moveReg','hugOk','prior','owner'];
+const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const pyTxt=v=>{v=parseFloat(v);return v>0?`≈ ${(v/3.3058).toFixed(1)}평`:'';};
+function infoOf(h){return h.info||(h.info={});}
+function srcTag(h,f){return (!f.root&&infoOf(h).src&&infoOf(h).src[f.k])?`<span class="autotag" id="hsrc-${h.id}-${f.k}" style="background:#FDECEA;color:var(--r);">매물 표기·미확인</span>`:'';}
+function fval(h,f){return f.root?h[f.k]:infoOf(h)[f.k];}
+function onInfo(id,k,v,root){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  if(root)h[k]=v;else infoOf(h)[k]=v;
+  if(!root&&infoOf(h).src&&infoOf(h).src[k]){delete infoOf(h).src[k];const t=document.getElementById('hsrc-'+id+'-'+k);if(t)t.remove();} // 직접 고치면 '확인한 값'
+  sv();updInfoProg(id);
+  if(root&&(k==='name'||k==='platform'||k==='url'))refreshHead(id);
+  const s=document.getElementById('hpy-'+id+'-'+k);if(s)s.textContent=pyTxt(v);
+}
+const IMPORT_MONEY=[['deposit','보증금 (만원, 숫자)'],['monthly','월세 (만원, 숫자. 전세면 0)'],['mgmt','관리비 (만원, 숫자)']];
+function importSpec(){
+  const L=[];
+  IMPORT_MONEY.forEach(([k,d])=>L.push(`- ${k}: ${d}`));
+  INFO_SECS.forEach(sec=>sec.f.forEach(f=>{
+    if(f.k==='url')return;
+    let d=f.l;
+    if(f.t==='s'){const vs=f.o.map(o=>Array.isArray(o)?o[1]:o);d+=` — 다음 중 하나만: ${vs.join(' / ')}`;}
+    else if(f.t==='n')d+=' (숫자만)';else if(f.t==='d')d+=' (YYYY-MM-DD)';else if(f.t==='c')d+=' (true/false)';
+    L.push(`- ${f.k}: ${d}`);
+  }));
+  L.push('- photos: 이 매물의 사진 주소(URL) 배열 — 매물 사진만, 최대 12장, 지도·아이콘·다른 매물 사진은 제외');
+  L.push(`- opts: 매물에 있는 옵션 이름 배열 — 가능한 값: ${OPT_GROUPS.flatMap(g=>g[1]).join(', ')} (그 외 옵션은 optEtc 문자열에)`);
+  return L.join('\n');
+}
+function askText(h){
+  return `아래 부동산 매물 링크를 열어서, 페이지에 보이는 정보만 JSON 하나로 정리해 줘.
+규칙:
+- 페이지에서 확인된 값만 넣고, 모르는 항목은 키를 아예 빼 줘. 추측하거나 지어내지 마.
+- 금액은 만원 단위 숫자, 면적은 ㎡ 숫자.
+- 근저당·집값(매매가)은 넣지 마.
+- '더보기'·'정보 더보기'·'모두 보기'를 눌러 숨은 정보(방향, 준공일, 엘리베이터, 위반건축물, 옵션 전체 등)까지 확인해 줘.
+- 위반건축물·전입신고·보증보험은 매물에 적혀 있으면 넣어도 돼 (앱이 '매물 표기·미확인'으로 따로 표시해 줘).
+- 중개사 전화번호·대표자 이름 같은 개인정보는 넣지 마.
+- 링크를 못 열면 못 열었다고만 말해 줘.
+- 설명 없이 JSON 코드블록 하나만 답해 줘.
+사용할 수 있는 키:
+${importSpec()}
+링크: ${h.url||'(링크 없음 — 여기에 링크를 붙여 넣으세요)'}`;
+}
+function copyAsk(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  const t=askText(h),box=document.getElementById('hask-'+id);
+  box.value=t;box.style.display='block';box.select();
+  const manual=()=>alert('자동 복사가 막혔어요. 아래 칸에 나온 글을 직접 복사(Ctrl/⌘+C)해 주세요.');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>alert('복사했어요! Claude 채팅에 붙여 넣으세요.')).catch(manual);
+  else manual();
+}
+function applyImport(id){
+  const h=houses.find(h=>h.id===id),res=document.getElementById('himpres-'+id);if(!h||!res)return;
+  let txt=document.getElementById('himp-'+id).value.trim();
+  const fail=m=>{res.innerHTML=`<div class="ib ib-r">${m}</div>`;};
+  if(!txt)return fail('붙여 넣은 내용이 없어요.');
+  const i=txt.indexOf('{'),j=txt.lastIndexOf('}');
+  if(i<0||j<i)return fail('JSON을 찾지 못했어요. Claude가 준 { } 로 감싼 부분을 통째로 붙여 넣어 주세요.');
+  let d;try{d=JSON.parse(txt.slice(i,j+1));}catch(e){return fail('JSON 모양이 올바르지 않아요. 따옴표나 쉼표가 빠졌는지 확인해 주세요.');}
+  const ok=[],skip=[],inf=infoOf(h);
+  IMPORT_MONEY.forEach(([k])=>{if(d[k]==null)return;const v=parseFloat(d[k]);if(isFinite(v)&&v>=0){h[k]=v;if(!h.auto)h.auto={};h.auto[k]=false;ok.push(k);}else skip.push(k+'(숫자 아님)');});
+  INFO_SECS.forEach(sec=>sec.f.forEach(f=>{
+    let v=d[f.k];if(v==null||v==='')return;
+    if(f.k==='url')return;
+    const set=x=>{if(f.root)h[f.k]=x;else inf[f.k]=x;if(LEGAL.includes(f.k))(inf.src||(inf.src={}))[f.k]='listing';ok.push(f.k);};
+    if(f.t==='s'){
+      const m=f.o.find(o=>{const a=Array.isArray(o)?o:[o,o];return a[0]===v||a[1]===v;});
+      if(m)set(Array.isArray(m)?m[0]:m);else skip.push(f.l+'(목록에 없는 값: '+v+')');
+    }else if(f.t==='n'){const n=parseFloat(v);if(isFinite(n))set(String(n));else skip.push(f.l+'(숫자 아님)');}
+    else if(f.t==='d'){if(/^\d{4}-\d{2}-\d{2}$/.test(v))set(v);else skip.push(f.l+'(날짜 형식 아님)');}
+    else if(f.t==='c')set(v===true||v==='true');
+    else set(String(v));
+  }));
+  if(Array.isArray(d.opts)){
+    const all=OPT_GROUPS.flatMap(g=>g[1]),o=inf.opts||(inf.opts={}),etc=[];
+    d.opts.forEach(n=>{all.includes(n)?o[n]=true:etc.push(n);});
+    if(etc.length)inf.optEtc=[...new Set([...(inf.optEtc?inf.optEtc.split(/,\s*/):[]),...etc])].join(', ');
+    ok.push('옵션 '+d.opts.length+'개');
+  }
+  if(Array.isArray(d.photos)){
+    const li=d.photos.filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u)).slice(0,12);
+    if(li.length){h.photoUrls=li;ok.push('사진 '+li.length+'장(링크)');}else skip.push('photos(주소 형식 아님)');
+  }
+  if(d.optEtc&&!Array.isArray(d.opts)){inf.optEtc=String(d.optEtc);ok.push('기타 옵션');}
+  sv();renderList();switchHTab(id,'pub');
+  const r2=document.getElementById('himpres-'+id);
+  if(r2)r2.innerHTML=`<div class="ib ib-g">✅ ${ok.length}개 항목을 채웠어요. 틀린 곳이 없는지 꼭 확인하세요.</div>`+(skip.length?`<div class="ib ib-y">건너뛴 항목: ${skip.map(esc).join(', ')}</div>`:'');
+}
+function refreshHead(id){
+  const h=houses.find(h=>h.id===id),c=document.getElementById('hcard-'+id);if(!h||!c)return;
+  const t=c.querySelector('.hc-title'),m=c.querySelector('.hc-meta');
+  if(t)t.textContent=h.name||'(이름 없음)';
+  if(m)m.innerHTML=(h.platform?`<span class="pill pill-y">${esc(PFL[h.platform]||h.platform)}</span>`:'')+(h.url?`<a class="url-btn" href="${esc(h.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">매물 보기 ↗</a>`:'');
+}
+function toggleOpt(id,name,el){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  const o=infoOf(h).opts||(infoOf(h).opts={});
+  o[name]=!o[name];el.classList.toggle('on',o[name]);sv();updInfoProg(id);
+}
+function infoCount(h){
+  let n=0,t=0;
+  INFO_SECS.forEach(sec=>sec.f.forEach(f=>{t++;const v=fval(h,f);if(f.t==='c'?v===true:String(v==null?'':v).trim()!=='')n++;}));
+  t++;if(Object.values(infoOf(h).opts||{}).some(x=>x))n++;
+  return[n,t];
+}
+function updInfoProg(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  const[n,t]=infoCount(h),b=document.getElementById('hinfo-bar-'+id),x=document.getElementById('hinfo-txt-'+id);
+  if(b)b.style.width=Math.round(n/t*100)+'%';if(x)x.textContent=n+'/'+t;
+}
+function fieldHTML(h,f){
+  const id=h.id,v=fval(h,f),r=f.root?1:0,full=f.full?'style="grid-column:1/-1;"':'';
+  const ev=`onInfo(${id},'${f.k}',this.value,${r})`,idA=f.id?`id="${f.id}-${id}"`:'';
+  let c='';
+  if(f.t==='t')c=`<input class="fi" ${idA} placeholder="${esc(f.ph||'')}" value="${esc(v)}" oninput="${ev}" style="padding:8px 10px;font-weight:600;">`;
+  else if(f.t==='n')c=`<input class="fi-num" ${idA} type="number" placeholder="${esc(f.ph||'')}" value="${esc(v)}" oninput="${ev}">${f.py?`<div class="funit" id="hpy-${id}-${f.k}" style="min-height:13px;">${pyTxt(v)}</div>`:''}`;
+  else if(f.t==='d')c=`<input class="fi" ${idA} type="date" value="${esc(v)}" onchange="${ev}" style="padding:8px 10px;">`;
+  else if(f.t==='s')c=`<select class="psel" ${idA} onchange="${ev}"><option value="">선택 안 함</option>${f.o.map(o=>{const ov=Array.isArray(o)?o[0]:o,ol=Array.isArray(o)?o[1]:o;return`<option value="${esc(ov)}" ${v===ov?'selected':''}>${esc(ol)}</option>`;}).join('')}</select>`;
+  else if(f.t==='c')c=`<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;padding:6px 0;"><input type="checkbox" ${v===true?'checked':''} onchange="onInfo(${id},'${f.k}',this.checked,${r})" style="width:18px;height:18px;"> 예</label>`;
+  return`<div class="fcard" ${full}><div class="fl">${f.l}${srcTag(h,f)}</div>${c}</div>`;
+}
+function renderInfo(id){
+  const h=houses.find(h=>h.id===id),el=document.getElementById('hinfo-'+id);
+  if(!h||!el)return;
+  const opts=infoOf(h).opts||{};
+  let html=`<div class="cprog"><div class="cpbar"><div class="cpfill" id="hinfo-bar-${id}" style="width:0%"></div></div><span style="font-size:12px;font-weight:600;color:var(--r);" id="hinfo-txt-${id}"></span></div>
+  <div class="ib ib-y">💡 매물 페이지에서 보이는 정보를 옮겨 적으세요. 비워 둔 칸은 '집 비교'에서 "—"로 보여요.</div>`;
+  html+=`<div class="card" style="padding:14px;"><h3>🤖 링크로 자동 채우기</h3>
+    <div class="ib ib-y">앱이 다른 사이트를 직접 읽을 수는 없어서 <b>Claude가 대신 읽어 주는</b> 방식이에요.<br>① 아래 버튼으로 요청 문구를 복사해 <b>Claude 채팅</b>에 붙여 넣기<br>② Claude가 준 결과(JSON)를 아래 칸에 붙여 넣고 '채우기'<br><span style="font-size:11px;">※ 플랫폼이 접속을 막으면 못 읽을 수 있고, 그땐 직접 적어 주세요. 근저당은 등기부에서만 알 수 있어 채워지지 않아요.</span></div>
+    <button class="mini-btn" onclick="copyAsk(${id})">① 요청 문구 복사</button>
+    <textarea id="hask-${id}" class="memobox" readonly style="display:none;margin-top:8px;min-height:120px;font-size:11px;" onclick="this.select()"></textarea>
+    <div class="fl" style="margin-top:12px;">② Claude가 준 결과 붙여 넣기</div>
+    <textarea class="memobox" id="himp-${id}" placeholder='{"name":"직방 #123", "deposit":1000, "monthly":55, ...}' style="min-height:80px;font-size:12px;"></textarea>
+    <button class="mini-btn" style="margin-top:8px;" onclick="applyImport(${id})">② 채우기</button>
+    <div id="himpres-${id}" style="margin-top:8px;"></div></div>`;
+  INFO_SECS.forEach(sec=>{
+    html+=`<div class="card" style="padding:14px;"><h3>${sec.t}</h3><div class="bud-row">${sec.f.map(f=>fieldHTML(h,f)).join('')}</div>${sec.note?`<div class="ib ib-r" style="margin:6px 0 0;">⚠️ ${sec.note}</div>`:''}</div>`;
+    if(sec.t.startsWith('🚗')){ // 주차 다음에 옵션
+      html+=`<div class="card" style="padding:14px;"><h3>📦 옵션 <span style="font-size:11px;font-weight:400;color:var(--mu);">있는 것을 눌러 선택</span></h3>`
+        +OPT_GROUPS.map(([g,li])=>`<div class="ogrp">${g}</div><div class="pchips" style="margin:0;">${li.map(n=>`<div class="oc ${opts[n]?'on':''}" onclick="toggleOpt(${id},'${n}',this)">${n}</div>`).join('')}</div>`).join('')
+        +`<div class="ogrp">✏️ 기타 옵션</div><input class="fi" placeholder="예: 스타일러, 붙박이 책장" value="${esc(infoOf(h).optEtc||'')}" oninput="onInfo(${id},'optEtc',this.value,0)"></div>`;
+    }
+  });
+  html+=`<div class="card" style="padding:14px;"><h3>📷 사진 <span style="font-size:11px;font-weight:400;color:var(--mu);">최대 8장 · 이 브라우저에만 저장</span></h3>
+    <div class="ib ib-y" style="margin-bottom:8px;">💡 특히 <b>화장실</b>은 꼭 찍어 두세요. 사진은 자동으로 작게 줄여 저장해요. 얼굴·주민번호·택배 송장 등 개인정보는 찍히지 않게 주의하세요.</div>
+    <input type="file" accept="image/*" multiple id="hfile-${id}" style="display:none" onchange="addPhotos(${id},this.files);this.value=''">
+    <button class="mini-btn" onclick="document.getElementById('hfile-${id}').click()">📷 사진 추가</button>
+    <button class="mini-btn" id="hsavelink-${id}" style="display:none;margin-left:6px;" onclick="savePhotoUrls(${id})">📥 링크 사진 저장 시도</button>
+    <div class="pgrid" id="hphotos-${id}"></div></div>`;
+  html+=`<details class="card" style="padding:14px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">🏛 공공데이터로 채워보기 <span class="sample-badge">🧪 가상</span></summary>
+    <div style="margin-top:10px;"><div class="ib ib-y">🧪 지금은 <b>가상(샘플) 데이터</b>예요. 위의 <b>주소·건물 종류</b>로 조회합니다. 실제 API를 연결하면 진짜 값이 들어와요.</div>
+    <button class="btn btn-r" style="margin-top:0;" onclick="loadPub(${id})" id="hpbtn-${id}">🏛 공공데이터 불러오기</button>
+    <div id="hpub-${id}" style="margin-top:12px;"></div></div></details>`;
+  el.innerHTML=html;
+  renderPub(id);loadPhotos(id);updInfoProg(id);
+}
+
+// ── 사진 (IndexedDB: 사진처럼 큰 파일 저장용 브라우저 저장소) ──
+let _pdb=null;
+function pdb(){return _pdb||(_pdb=new Promise((res,rej)=>{const r=indexedDB.open('cgs3-photos',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));}
+async function photoAll(){const db=await pdb();return new Promise((res,rej)=>{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function photoPut(rec){const db=await pdb();return new Promise((res,rej)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+async function photoDel(pid){const db=await pdb();return new Promise((res,rej)=>{const t=db.transaction('p','readwrite');t.objectStore('p').delete(pid);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+async function photoDelAll(hid){try{(await photoAll()).filter(r=>r.hid===hid).forEach(r=>photoDel(r.id));}catch(e){}}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.7));};im.src=fr.result;};fr.readAsDataURL(file);});}
+async function addPhotos(id,files){
+  try{
+    let have=(await photoAll()).filter(r=>r.hid===id).length;
+    for(const f of Array.from(files)){
+      if(have>=8){alert('사진은 집마다 8장까지 넣을 수 있어요');break;}
+      await photoPut({id:id+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),hid:id,data:await shrink(f)});have++;
+    }
+  }catch(e){alert('사진을 저장하지 못했어요. 브라우저 설정(개인정보 보호 모드 등)을 확인해 주세요.');}
+  loadPhotos(id);
+}
+async function loadPhotos(id){
+  const g=document.getElementById('hphotos-'+id);if(!g)return;
+  const h=houses.find(h=>h.id===id),urls=(h&&h.photoUrls)||[];
+  const sb=document.getElementById('hsavelink-'+id);if(sb)sb.style.display=urls.length?'inline-block':'none';
+  const linkHTML=urls.map((u,i)=>`<div class="pth"><img referrerpolicy="no-referrer" loading="lazy" src="${esc(u)}" onclick="showPhoto(this.src)" onerror="this.parentElement.classList.add('bad');this.remove();"><span class="lk">🔗</span><button onclick="delPhotoUrl(${id},${i})">✕</button></div>`).join('');
+  try{const li=(await photoAll()).filter(r=>r.hid===id);
+    const localHTML=li.map(r=>`<div class="pth"><img src="${r.data}" onclick="showPhoto(this.src)"><button onclick="delPhoto('${r.id}',${id})">✕</button></div>`).join('');
+    g.innerHTML=(linkHTML+localHTML)||'<div style="grid-column:1/-1;font-size:12px;color:var(--mu);">아직 사진이 없어요</div>';
+  }catch(e){g.innerHTML=linkHTML||'<div style="grid-column:1/-1;font-size:12px;color:var(--mu);">이 환경에서는 사진 저장을 쓸 수 없어요</div>';}
+}
+function delPhotoUrl(id,i){const h=houses.find(h=>h.id===id);if(!h||!h.photoUrls)return;h.photoUrls.splice(i,1);sv();loadPhotos(id);}
+async function savePhotoUrls(id){
+  const h=houses.find(h=>h.id===id);if(!h||!h.photoUrls||!h.photoUrls.length)return;
+  let ok=0,fail=0;
+  for(const u of h.photoUrls.slice()){
+    try{const r=await fetch(u,{mode:'cors',referrerPolicy:'no-referrer'});if(!r.ok)throw 0;const b=await r.blob();
+      await addPhotos(id,[new File([b],'p.jpg',{type:b.type||'image/jpeg'})]);ok++;}catch(e){fail++;}
+  }
+  if(ok&&!fail){h.photoUrls=[];sv();}
+  alert(ok?`${ok}장을 이 브라우저에 저장했어요.`+(fail?` ${fail}장은 사이트가 막아서 못 가져왔어요(링크로만 보여요).`:''):'사이트가 사진 저장을 막아서 저장하지 못했어요. 링크로는 계속 보여요. (매물이 내려가면 사라질 수 있어요)');
+  loadPhotos(id);
+}
+async function delPhoto(pid,hid){try{await photoDel(pid);}catch(e){}loadPhotos(hid);}
+function showPhoto(src){const d=document.createElement('div');d.className='lightbox';d.onclick=()=>d.remove();d.innerHTML=`<img referrerpolicy="no-referrer" src="${src}">`;document.body.appendChild(d);}
+
+// ── 내 예산 (한 번 입력하면 모든 집에 자동 입력) ──
+const BF=['deposit','monthly','mgmt','util'];
+let bud={deposit:0,monthly:0,mgmt:0,util:0};
+function svBud(){try{localStorage.setItem('cgs3-bud',JSON.stringify(bud));}catch(e){}}
+function ldBud(){try{const d=localStorage.getItem('cgs3-bud');if(d)bud=Object.assign(bud,JSON.parse(d));}catch(e){}
+  if(bud.inet){bud.util=(bud.util||0)+bud.inet;}delete bud.inet;}
+function budTotal(){return (bud.monthly||0)+(bud.mgmt||0)+(bud.util||0);}
+function hasBud(){return BF.some(k=>bud[k]>0);}
+
+function renderBudgetForm(){
+  BF.forEach(k=>{const el=document.getElementById('bd-'+k);if(el&&bud[k])el.value=bud[k];});
+  updateBudSum();
+}
+function updateBudSum(){
+  const el=document.getElementById('bd-sum');if(!el)return;
+  el.innerHTML=hasBud()
+    ?`내 예산: 보증금 <b>${N(bud.deposit)}만</b> · 월 지출 합계 <b>${N(budTotal())}만원</b> (월세+관리비+공과금)`
+    :'예산을 입력하면 집마다 \'예산 대비 얼마나 차이 나는지\'가 보여요.';
+}
+// 예산 입력 → 비어 있거나 '자동'으로 채워진 칸만 갱신 (직접 고친 값은 보존)
+function saveBudget(){
+  BF.forEach(k=>{bud[k]=parseFloat(document.getElementById('bd-'+k).value)||0;});
+  svBud();updateBudSum();
+  houses.forEach(h=>{
+    if(!h.auto)h.auto={};
+    BF.forEach(k=>{
+      if(!h[k]||h.auto[k]){h[k]=bud[k];h.auto[k]=bud[k]>0;}
+    });
+  });
+  sv();renderList();
+}
+// 예산 대비 비교 (집 카드 안에 표시)
+function calcGap(id){
+  const h=houses.find(h=>h.id===id);const el=document.getElementById('hgap-'+id);
+  if(!h||!el)return;
+  if(!hasBud()){el.innerHTML='';return;}
+  const hm=(h.monthly||0)+(h.mgmt||0)+(h.util||0);
+  const dd=(h.deposit||0)-(bud.deposit||0), md=hm-budTotal();
+  const f=(d,u)=>d===0?`<span class="gap ok">예산과 같아요</span>`
+    :d>0?`<span class="gap over">예산보다 ${N(d)}${u} 많아요</span>`
+    :`<span class="gap ok">예산보다 ${N(-d)}${u} 적어요</span>`;
+  el.innerHTML=`<div class="rbox empty" style="margin-top:8px;"><div style="font-size:12px;font-weight:700;margin-bottom:4px;">💰 내 예산 대비</div>
+    <div style="font-size:12px;">보증금 ${f(dd,'만원')}</div><div style="font-size:12px;">월 지출 합계 ${f(md,'만원')}</div></div>`;
+}
+
+function sv(){try{localStorage.setItem('cgs3',JSON.stringify(houses));}catch(e){}}
+function ld(){try{const d=localStorage.getItem('cgs3');if(d)houses=JSON.parse(d);}catch(e){}
+  houses.forEach(h=>{if(h.inet){h.util=(h.util||0)+h.inet;h.inet=0;}if(h.auto)delete h.auto.inet;});}
+
+function renderPlatforms(){
+  document.getElementById('plat-grid').innerHTML=PLATFORMS.map(p=>
+    `<a class="plat" href="${p.url}" target="_blank" rel="noopener">${p.name} ↗<small>${p.sub}</small></a>`).join('');
+}
+// 링크에서 플랫폼·매물번호 알아내기
+function platformOf(url){const u=(url||'').toLowerCase();return PLATFORMS.find(p=>u.includes(p.host))||null;}
+function listingId(url){
+  const u=url||'';
+  // 주소 안의 '6자리 이상 숫자'를 먼저, 없으면 id=… 형태, 마지막으로 다방식 긴 영문숫자 번호
+  const m=u.match(/(?:articleNo|detail_id|id)=([\w-]{5,})/)||u.match(/\/(\d{6,})(?=[\/?#]|$)/)||u.match(/\/room\/([0-9a-f]{10,})/i);
+  return m?m[1]:null;
+}
+function addHouse(){
+  const url=document.getElementById('new-url').value.trim();
+  if(url&&!/^https?:\/\//i.test(url)){alert('링크는 http:// 또는 https:// 로 시작해야 해요');return;}
+  const p=platformOf(url),lid=listingId(url);
+  const name=p?`${p.name} ${lid?'#'+lid:'매물'}`:(url?'새 매물':'새 집 '+(houses.length+1));
+  const nh={id:Date.now(),name,url,platform:p?p.key:'',deposit:0,mortgage:0,houseValue:0,monthly:0,
+    mgmt:0,util:0,inet:0,checks:{},memo:'',rating:0,riskLevel:'',open:true,auto:{},info:{}};
+  BF.forEach(k=>{if(bud[k]>0){nh[k]=bud[k];nh.auto[k]=true;}}); // 내 예산 자동 입력
+  houses.push(nh);
+  sv();renderList();
+  document.getElementById('new-url').value='';
+  switchHTab(nh.id,'pub'); // 바로 정보 탭으로
+  const c=document.getElementById('hcard-'+nh.id);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function delHouse(id){
+  const nid=Number(id);
+  houses=houses.filter(h=>Number(h.id)!==nid);sv();renderList();photoDelAll(nid);
+}
+
+function toggleOpen(id){
+  const h=houses.find(h=>h.id===id);
+  if(h){h.open=!h.open;sv();renderList();}
+}
+
+function switchHTab(id,tab){
+  ['calc','pub','check','policy','memo'].forEach(t=>{
+    const ht=document.getElementById('ht-'+id+'-'+t);
+    const hp=document.getElementById('hp-'+id+'-'+t);
+    if(ht)ht.classList.remove('on');
+    if(hp)hp.classList.remove('on');
+  });
+  const a=document.getElementById('ht-'+id+'-'+tab);
+  const b=document.getElementById('hp-'+id+'-'+tab);
+  if(a)a.classList.add('on');
+  if(b)b.classList.add('on');
+}
+
+// ── 렌더 목록 ──
+function renderList(){
+  const el=document.getElementById('hlist');
+  const em=document.getElementById('hempty');
+  if(!houses.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=houses.map((h,i)=>hcHTML(h,i)).join('');
+  houses.forEach(h=>{
+    // 복원
+    ['deposit','mortgage','houseValue','monthly','mgmt','util'].forEach(k=>{
+      const el2=document.getElementById('hf-'+h.id+'-'+k);
+      if(el2&&h[k])el2.value=h[k];
+    });
+    if(h.deposit||h.mortgage||h.houseValue)calcRisk(h.id);
+    calcTotal(h.id);
+    Object.keys(h.checks||{}).forEach(cid=>{
+      if(h.checks[cid]){
+        const ci=document.getElementById('hci-'+h.id+'-'+cid);
+        if(ci){ci.classList.add('done');ci.querySelector('.cbox').textContent='✓';}
+      }
+    });
+    updateHCP(h.id);
+    renderInfo(h.id);
+    const m=document.getElementById('hmemo-'+h.id);
+    if(m)m.value=h.memo||'';
+    if(h.rating)for(let i=1;i<=5;i++){
+      const s=document.getElementById('hstar-'+h.id+'-'+i);
+      if(s)s.classList.toggle('on',h.rating>=i);
+    }
+  });
+}
+
+function hcHTML(h,i){
+  const sp=scorePill(h.riskLevel||'');
+  const urlBtn=h.url?`<a class="url-btn" href="${esc(h.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">매물 보기 ↗</a>`:'';
+  const pBadge=h.platform?`<span class="pill pill-y">${PFL[h.platform]||h.platform}</span>`:'';
+  if(!h.open)return`<div class="hcard"><div class="hc-head" onclick="toggleOpen(${h.id})">
+    <div class="hc-num">${i+1}</div><div class="hc-info"><div class="hc-title">${esc(h.name)}</div>
+    <div class="hc-meta">${pBadge}${urlBtn}</div></div>
+    ${sp}<button class="hc-btn" onclick="event.stopPropagation();delHouse(${h.id})">🗑</button>
+    <span style="color:var(--mu);">▼</span></div></div>`;
+  const checks=CHECK_ITEMS;
+  const done=Object.values(h.checks||{}).filter(v=>v).length;
+  const pct=Math.round(done/checks.length*100);
+  const secs=[...new Set(checks.map(c=>c.s))];
+  let chkHTML=`<div class="cprog"><div class="cpbar"><div class="cpfill" id="hcp-${h.id}" style="width:${pct}%"></div></div><span style="font-size:12px;font-weight:600;color:var(--r);" id="hcpt-${h.id}">${done}/${checks.length}</span></div>`;
+  secs.forEach(sec=>{
+    chkHTML+=`<div class="csec">${sec}</div>`;
+    checks.filter(c=>c.s===sec).forEach(c=>{
+      const dn=h.checks&&h.checks[c.id];
+      chkHTML+=`<div class="ci ${dn?'done':''}" id="hci-${h.id}-${c.id}" onclick="toggleCI(${h.id},'${c.id}')">
+        <div class="cbox">${dn?'✓':''}</div>
+        <div><div class="clabel">${c.l}</div><div class="ctip">${c.t}</div>${c.w?`<div class="cwarn">⚠ 발견 시 임대인에게 사전 고지 요청</div>`:''}</div>
+      </div>`;
+    });
+  });
+  return`<div class="hcard" id="hcard-${h.id}">
+  <div class="hc-head" onclick="toggleOpen(${h.id})">
+    <div class="hc-num">${i+1}</div>
+    <div class="hc-info"><div class="hc-title">${esc(h.name)}</div>
+    <div class="hc-meta">${pBadge}${urlBtn}</div></div>
+    ${sp}
+    <button class="hc-btn" onclick="event.stopPropagation();delHouse(${h.id})">🗑</button>
+    <span style="color:var(--mu);">▲</span>
+  </div>
+  <div class="htabs">
+    <div class="htab on" id="ht-${h.id}-calc" onclick="switchHTab(${h.id},'calc')">🧮 위험도</div>
+    <div class="htab" id="ht-${h.id}-pub" onclick="switchHTab(${h.id},'pub')">🏷️ 정보</div>
+    <div class="htab" id="ht-${h.id}-check" onclick="switchHTab(${h.id},'check')">✅ 임장</div>
+    <div class="htab" id="ht-${h.id}-policy" onclick="switchHTab(${h.id},'policy')">📋 정책</div>
+    <div class="htab" id="ht-${h.id}-memo" onclick="switchHTab(${h.id},'memo')">📝 메모</div>
+  </div>
+  <div class="hpanel on" id="hp-${h.id}-calc">
+    <div class="ib ib-y" style="margin-bottom:10px;">💡 매물 페이지 가격정보·관리비 항목에서 숫자 복사해서 붙이세요</div>
+    <div class="row2" style="margin-bottom:8px;">
+      <div class="fcard"><div class="fl">내 보증금 <span class="funit">만원</span>${at(h,'deposit')}</div><input class="fi-num" id="hf-${h.id}-deposit" type="number" placeholder="5000" oninput="uhNum(${h.id},'deposit',this.value);calcRisk(${h.id});calcTotal(${h.id})"></div>
+      <div class="fcard"><div class="fl">근저당 합계 <span class="funit">만원</span></div><input class="fi-num" id="hf-${h.id}-mortgage" type="number" placeholder="0" oninput="uhNum(${h.id},'mortgage',this.value);calcRisk(${h.id})"></div>
+      <div class="fcard"><div class="fl">집값(매매가) <span class="funit">만원</span>${st(h,'houseValue')}</div><input class="fi-num" id="hf-${h.id}-houseValue" type="number" placeholder="25000" oninput="uhNum(${h.id},'houseValue',this.value);calcRisk(${h.id})"></div>
+      <div class="fcard"><div class="fl">월세 <span class="funit">만원 (전세면 0)</span>${at(h,'monthly')}</div><input class="fi-num" id="hf-${h.id}-monthly" type="number" placeholder="0" oninput="uhNum(${h.id},'monthly',this.value);calcRisk(${h.id});calcTotal(${h.id})"></div>
+    </div>
+    <div style="border-top:1px solid var(--bd);padding-top:12px;margin-top:4px;">
+      <div style="font-size:11px;font-weight:600;color:var(--mu);margin-bottom:8px;">🧮 월 실비용 합산</div>
+      <div class="row2">
+        <div class="fcard"><div class="fl">관리비 <span class="funit">만원</span> <span style="color:var(--y);font-size:10px;">공과금 포함 여부?</span>${at(h,'mgmt')}</div><input class="fi-num" id="hf-${h.id}-mgmt" type="number" placeholder="5" oninput="uhNum(${h.id},'mgmt',this.value);calcTotal(${h.id})"><div style="font-size:10px;color:var(--mu);">평균 3~10만원</div></div>
+        <div class="fcard"><div class="fl">공과금 <span class="funit">만원</span>${at(h,'util')}</div><input class="fi-num" id="hf-${h.id}-util" type="number" placeholder="10" oninput="uhNum(${h.id},'util',this.value);calcTotal(${h.id})"><div style="font-size:10px;color:var(--mu);">전기·가스·수도·인터넷 합계. 여름·겨울 15만, 봄·가을 7만 + 인터넷 2~3만</div></div>
+      </div>
+    </div>
+    <div id="htotal-${h.id}" style="margin-top:8px;"></div>
+    <div id="hgap-${h.id}"></div>
+    <div id="hrisk-${h.id}"><div class="rbox empty"><span style="color:var(--mu);font-size:13px;">보증금과 집값을 입력하면 위험도가 나옵니다</span></div></div>
+  </div>
+  <div class="hpanel" id="hp-${h.id}-pub"><div id="hinfo-${h.id}"></div></div>
+  <div class="hpanel" id="hp-${h.id}-check">${chkHTML}</div>
+  <div class="hpanel" id="hp-${h.id}-policy"><div id="hpolicy-${h.id}"></div></div>
+  <div class="hpanel" id="hp-${h.id}-memo">
+    <div style="font-size:12px;font-weight:600;color:var(--mu);margin-bottom:8px;">전체 만족도</div>
+    <div style="display:flex;gap:4px;align-items:center;margin-bottom:14px;">
+      ${[1,2,3,4,5].map(i=>`<span class="star" id="hstar-${h.id}-${i}" onclick="setRating(${h.id},${i})">⭐</span>`).join('')}
+      <span style="font-size:13px;color:var(--mu);margin-left:8px;" id="hrl-${h.id}"></span>
+    </div>
+    <textarea class="memobox" id="hmemo-${h.id}" placeholder="장단점, 느낌, 중개인 태도 등" oninput="saveMemo(${h.id},this.value)"></textarea>
+  </div>
+</div>`;
+}
+
+function at(h,k){return (h.auto&&h.auto[k])?`<span class="autotag" id="hat-${h.id}-${k}">내 예산 자동</span>`:'';}
+function st(h,k){return (h.sample&&h.sample[k])?`<span class="autotag" id="hst-${h.id}-${k}" style="background:#EEE;color:#555;">공공 샘플값</span>`:'';}
+function scorePill(lv){
+  const m={safe:'✅ 안전',warn:'⚠️ 주의',danger:'🚨 위험','':'— 미입력'};
+  const c={safe:'pill-safe',warn:'pill-warn',danger:'pill-danger','':'pill-none'};
+  return`<span class="pill ${c[lv]||'pill-none'}">${m[lv]||'— 미입력'}</span>`;
+}
+
+function uhNum(id,k,v){const h=houses.find(h=>h.id===id);if(h){h[k]=parseFloat(v)||0;
+  if(h.auto)h.auto[k]=false; // 직접 고친 값은 예산이 바뀌어도 유지
+  const t=document.getElementById('hat-'+id+'-'+k);if(t)t.remove();
+  if(h.sample)h.sample[k]=false;const t2=document.getElementById('hst-'+id+'-'+k);if(t2)t2.remove();
+  sv();}}
+
+// ── 위험도 계산 ──
+function riskCalcCore(dep,mort,val,mon){
+  if(!dep||!val)return null;
+  const r=(dep+mort)/val,p=Math.round(r*100);
+  let lv,em,vd,desc,items=[];
+  if(r<=0.5){lv='safe';em='✅';vd='안전해요';desc=`집값의 <b>${p}%</b>. 경매로 넘어가도 보증금 회수 가능성 높아요. <b>50% 이하가 안전선</b>입니다.`;items=['HUG 전세보증보험 가입 가능 구조','확정일자+전입신고 반드시 챙기기'];}
+  else if(r<=0.7){lv='warn';em='⚠️';vd='주의가 필요해요';desc=`집값의 <b>${p}%</b>. <b>50% 이하가 안전</b>한데 그 이상입니다. HUG 가입 가능 여부 꼭 확인하세요.`;items=['HUG 전세보증보험 가입 조건 확인','근저당 말소 특약 계약서 삽입 권장'];}
+  else if(r<=0.9){lv='danger';em='🚨';vd='위험할 수 있어요';desc=`집값의 <b>${p}%</b>. 안전선(50%)을 크게 초과했어요. 경매 시 보증금 일부를 못 받을 수 있어요.`;items=['HUG 보증보험 거의 불가','근저당 말소 요청','법무사 확인 강력 권장'];}
+  else{lv='danger';em='🔴';vd='계약 재검토 권장';desc=`집값의 <b>${p}%</b> 초과. 안전선(50%)의 2배입니다. 보증금 회수 거의 불가.`;items=['전문가 상담 없이 계약 금지','근저당 완전 말소 후 계약'];}
+  const bc=lv==='safe'?'var(--g)':lv==='warn'?'var(--y)':'var(--r)';
+  let mHTML='';
+  if(mon>0){const je=Math.round(dep+mon*12/0.04);mHTML=`<div style="display:flex;gap:8px;margin-top:8px;">
+    <div class="fcard" style="flex:1;"><div class="fl">전세 환산가</div><div style="font-size:16px;font-weight:700;">${N(je)}만원</div><div style="font-size:10px;color:var(--mu);">전환율 4% 기준</div></div>
+    <div class="fcard" style="flex:1;"><div class="fl">연간 월세 총액</div><div style="font-size:16px;font-weight:700;">${N(mon*12)}만원</div></div>
+  </div>`;}
+  return{lv,html:`<div class="rbox ${lv}"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:22px;">${em}</span><span style="font-size:15px;font-weight:700;color:${bc};">${vd} · ${p}%</span></div><div class="rbar-wrap"><div class="rbar" style="width:${Math.min(p,100)}%;background:${bc};"></div></div><div class="rtxt">${desc}</div>${items.map(i=>`<div class="ri"><b>→</b>${i}</div>`).join('')}${mHTML}</div>`};
+}
+function totalCalcCore(mon,mgmt,util,inet,dep){
+  inet=0;
+  if(!mgmt&&!util)return'';
+  const isJ=mon===0&&dep>0;
+  const loanInt=isJ?Math.round(dep*10000*0.021/12):0;
+  const total=mon*10000+mgmt*10000+util*10000+inet*10000+loanInt;
+  const rows=[];
+  if(isJ&&dep>0)rows.push(['전세 대출이자 추정(2.1%)',N(loanInt/10000)+'만']);
+  else if(mon>0)rows.push(['월세',N(mon)+'만']);
+  if(mgmt>0)rows.push(['관리비',N(mgmt)+'만']);
+  if(util>0)rows.push(['공과금',N(util)+'만']);
+  const lim=isJ?50:90;const ov=total/10000>lim;
+  return`<div class="tcost">${rows.map(([k,v])=>`<div class="tcrow"><span>${k}</span><span>${v}원</span></div>`).join('')}<div class="tctotal"><span style="color:rgba(255,255,255,0.7);">총합</span><span style="color:${ov?'var(--r)':'var(--y)'};">${N(total/10000)}만원/월 ${ov?'⚠️ 목표 '+lim+'만 초과':'✅ 목표 범위 내'}</span></div></div>`;
+}
+
+function calcRisk(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  const r=riskCalcCore(h.deposit,h.mortgage,h.houseValue,h.monthly);
+  const el=document.getElementById('hrisk-'+id);
+  const warn=(r&&h.sample&&h.sample.houseValue)?`<div class="ib ib-r">🧪 집값이 <b>가상(샘플) 값</b>이라 이 결과는 실제가 아니에요. 실제 집값과 근저당을 넣어야 정확해요.</div>`:'';
+  if(el)el.innerHTML=r?r.html+warn:`<div class="rbox empty"><span style="color:var(--mu);font-size:13px;">보증금과 집값을 입력하면 위험도가 나옵니다</span></div>`;
+  if(r){h.riskLevel=r.lv;sv();}
+}
+function calcTotal(id){
+  const h=houses.find(h=>h.id===id);if(!h)return;
+  const el=document.getElementById('htotal-'+id);
+  if(el)el.innerHTML=totalCalcCore(h.monthly,h.mgmt,h.util,h.inet,h.deposit);
+  calcGap(id);
+}
+
+// 단독 계산기
+function saCalc(){
+  const dep=parseFloat(document.getElementById('sa-dep').value)||0;
+  const mort=parseFloat(document.getElementById('sa-mort').value)||0;
+  const val=parseFloat(document.getElementById('sa-val').value)||0;
+  const mon=parseFloat(document.getElementById('sa-mon').value)||0;
+  const r=riskCalcCore(dep,mort,val,mon);
+  document.getElementById('sa-result').innerHTML=r?r.html:`<div class="rbox empty"><span style="color:var(--mu);font-size:13px;">보증금과 집값을 입력해 주세요</span></div>`;
+}
+function btmCalc(){
+  const amt=parseFloat(document.getElementById('btm-amt').value)||0;
+  const rate=parseFloat(document.getElementById('btm-rate').value)||0;
+  const el=document.getElementById('btm-result');
+  if(!amt||!rate){el.innerHTML=`<div class="rbox empty"><span style="color:var(--mu);font-size:13px;">금액과 금리를 입력하세요</span></div>`;return;}
+  const m=Math.round(amt*10000*rate/100/12);
+  const mk=Math.round(amt*10000*4.5/100/12);
+  el.innerHTML=`<div class="rbox safe"><div style="font-size:15px;font-weight:700;color:var(--g);margin-bottom:6px;">월 이자 ${N(m)}원</div><div class="rtxt">시중금리 4.5% 기준 ${N(mk)}원 → 월 <b>${N(mk-m)}원</b> 절감, 연 <b>${N((mk-m)*12)}원</b> 절감</div></div>`;
+}
+function jeCalc(){
+  const jd=parseFloat(document.getElementById('je-jd').value)||0;
+  const md=parseFloat(document.getElementById('je-md').value)||0;
+  const mr=parseFloat(document.getElementById('je-mr').value)||0;
+  const rt=parseFloat(document.getElementById('je-rt').value)||2.4;
+  const el=document.getElementById('je-result');
+  if(!jd||!mr){el.innerHTML=`<div class="rbox empty"><span style="color:var(--mu);font-size:13px;">전세 보증금과 월 임대료를 입력하세요</span></div>`;return;}
+  const jCost=Math.round((jd*10000*rt/100)/12);
+  const diff=Math.round(mr*10000-jCost);
+  if(diff>0){el.innerHTML=`<div class="rbox warn"><div style="font-size:14px;font-weight:700;color:#8A6E1A;margin-bottom:6px;">전세가 월 ${N(diff/10000)}만원 더 유리해요</div><div class="rtxt">전세 기회비용: 월 ${N(jCost/10000)}만원 (${jd}만 × ${rt}% ÷ 12)</div></div>`;}
+  else{el.innerHTML=`<div class="rbox safe"><div style="font-size:14px;font-weight:700;color:var(--g);margin-bottom:6px;">월세가 월 ${N(Math.abs(diff)/10000)}만원 더 유리해요</div><div class="rtxt">전세 기회비용 ${N(jCost/10000)}만원 > 월세 ${N(mr)}만원</div></div>`;}
+}
+
+// ── 임장 체크리스트 데이터 ──
+const CHECK_ITEMS=[
+  // 1단계: 부동산 들어가자마자
+  {id:'c28',s:'🏢 중개인 확인',l:'벽에 걸린 자격증 — 이름·사진이 안내한 사람과 같은지',t:'다르면 불법 무자격 중개일 수 있어요',w:true},
+  {id:'c29',s:'🏢 중개인 확인',l:'근저당·단점 솔직히 설명하나요?',t:'서두르거나 단점 숨기면 주의'},
+  {id:'c30',s:'🏢 중개인 확인',l:'중개수수료 금액 미리 확인',t:'보증금 1억~6억: 최대 0.3%. 법정 초과 불법'},
+  // 2단계: 집 보기 전 사전 조사 (온라인·서류)
+  {id:'c18',s:'📄 계약 전 필수',l:'등기부등본 열람 — 근저당 금액',t:'인터넷 등기소(iros.go.kr) 700원',w:true},
+  {id:'c19',s:'📄 계약 전 필수',l:'건축물대장 — 위반건축물 여부',t:'정부24 무료. 위반 시 HUG·대출 불가',w:true},
+  {id:'c20',s:'📄 계약 전 필수',l:'임대인 신분증 ↔ 등기부 소유자 직접 대조',t:'자격증 명의인도 확인. 대리인이면 위임장+인감증명서',w:true},
+  {id:'c21',s:'📄 계약 전 필수',l:'현재 세입자(선순위 임차인) 있는지',t:'그 사람 보증금이 경매 때 나보다 먼저. 금액+퇴거일 계약서에 명시'},
+  {id:'c22',s:'📄 계약 전 필수',l:'특약사항 확인',t:'도배·장판 임대인 부담 여부, 에어컨·보일러 고장 수리 주체, 중도해지 위약금'},
+  {id:'c23',s:'📄 계약 전 필수',l:'관리비 항목별 금액 서면 확인',t:'"관리비 5만원"이라고 해놓고 인터넷·수도 별도인 경우 많아요'},
+  // 3단계: 집 도착 — 외부·채광
+  {id:'c1',s:'☀️ 채광·환기',l:'낮 12~2시에 방문했나요?',t:'이 시간에 봐야 채광을 제대로 알 수 있어요'},
+  {id:'c2',s:'☀️ 채광·환기',l:'남향·동향 여부 확인',t:'북향은 겨울에 습하고 어두워요'},
+  {id:'c3',s:'☀️ 채광·환기',l:'창문 모두 직접 열어보기',t:'열리는지, 프레임 곰팡이도 체크'},
+  {id:'c4',s:'☀️ 채광·환기',l:'맞통풍 되나요? (집 양쪽에 창문)',t:'양쪽 창문 열면 바람이 통해요 — 여름 에어컨 전기세 직결'},
+  // 4단계: 실내 꼼꼼히 — 하자
+  {id:'c13',s:'🔍 하자·곰팡이',l:'베란다·창틀 모서리 곰팡이',t:'흰 얼룩도 초기 곰팡이예요',w:true},
+  {id:'c14',s:'🔍 하자·곰팡이',l:'천장·벽 갈색 얼룩 (누수 이력)',t:'외벽 쪽 벽도 확인',w:true},
+  {id:'c15',s:'🔍 하자·곰팡이',l:'하자 사항 사진·영상으로 기록',t:'입주 전 증거 없으면 보증금 분쟁 가능'},
+  // 5단계: 화장실
+  {id:'c5',s:'🚿 화장실 (필수!)',l:'화장실 사진 여러 장 찍기',t:'변기·세면대·샤워기·천장·바닥 모두. 나중에 집 비교 시 가장 중요'},
+  {id:'c6',s:'🚿 화장실 (필수!)',l:'샤워실·변기 분리형인가요?',t:'분리형이면 여러 명이 쓸 때 훨씬 편해요'},
+  {id:'c7',s:'🚿 화장실 (필수!)',l:'샤워기·세면대 수압 직접 틀어보기',t:'꼭지를 완전히 열어서 확인. 약하면 아침에 더 약해져요'},
+  {id:'c8',s:'🚿 화장실 (필수!)',l:'욕실 배수 속도 확인',t:'물 한 컵, 30초 안에 내려가면 OK'},
+  {id:'c9',s:'🚿 화장실 (필수!)',l:'온수 나오는 시간',t:'1분 이상이면 보일러 노후 가능성'},
+  {id:'c10',s:'🚿 화장실 (필수!)',l:'화장실 천장·벽 곰팡이·누수 흔적',t:'갈색 링 = 과거 누수 이력',w:true},
+  // 6단계: 전기·가스
+  {id:'c11',s:'⚡ 전기·가스',l:'콘센트 직접 테스트 (충전기 꽂기)',t:'모든 방 콘센트 꽂아서 확인'},
+  {id:'c12',s:'⚡ 전기·가스',l:'가스레인지·보일러 점화',t:'불꽃 파란색이면 정상'},
+  // 7단계: 나오면서 — 주변 환경
+  {id:'c16',s:'🛒 주변 환경',l:'슈퍼·마트 도보 10분 이내',t:'집에서 직접 걸어가 보세요'},
+  {id:'c31',s:'🛒 주변 환경',l:'지하철역까지 도보 몇 분?',t:'실제로 걸어서 재보세요. 지도앱 시간과 다를 수 있어요'},
+  {id:'c17',s:'🛒 주변 환경',l:'야간 소음·가로등·CCTV',t:'낮과 밤 각각 방문하면 더 정확해요'},
+  // 8단계: 계약 당일
+  {id:'c24',s:'✍️ 계약 당일',l:'계약 당일 아침 등기부등본 재발급',t:'어제 사이에 근저당이 새로 잡힐 수 있어요'},
+  {id:'c25',s:'✍️ 계약 당일',l:'전입신고 — 입주 당일',t:'이사한 날 바로 해야 해요. 미루면 후순위',w:true},
+  {id:'c26',s:'✍️ 계약 당일',l:'확정일자 — 전입신고와 같은 날',t:'주민센터에서 계약서 가져가 도장. 600원',w:true},
+  {id:'c27',s:'✍️ 계약 당일',l:'HUG 전세보증보험 가입 (전세 계약 시)',t:'전세금 반환 보장. 보증금의 약 0.128%'},
+];
+
+// standalone 체크
+let sClx={};
+function renderSCL(){
+  const wrap=document.getElementById('scl-wrap');
+  if(!wrap)return;
+  const secs=[...new Set(CHECK_ITEMS.map(c=>c.s))];
+  let h='';
+  secs.forEach(sec=>{
+    h+=`<div class="csec">${sec}</div>`;
+    CHECK_ITEMS.filter(c=>c.s===sec).forEach(c=>{
+      const dn=sClx[c.id]||false;
+      h+=`<div class="ci ${dn?'done':''}" id="scl-${c.id}" onclick="toggleSCL('${c.id}')">
+        <div class="cbox">${dn?'✓':''}</div>
+        <div><div class="clabel">${c.l}</div><div class="ctip">${c.t}</div>${c.w?`<div class="cwarn">⚠ 임대인에게 사전 고지 요청</div>`:''}</div>
+      </div>`;
+    });
+  });
+  wrap.innerHTML=h;
+  updateSCLprog();
+}
+function toggleSCL(cid){
+  sClx[cid]=!sClx[cid];
+  const el=document.getElementById('scl-'+cid);
+  if(el){el.classList.toggle('done',sClx[cid]);el.querySelector('.cbox').textContent=sClx[cid]?'✓':'';}
+  updateSCLprog();
+}
+function updateSCLprog(){
+  const done=Object.values(sClx).filter(v=>v).length;
+  const pct=Math.round(done/CHECK_ITEMS.length*100);
+  const bar=document.getElementById('scl-bar');const txt=document.getElementById('scl-txt');
+  if(bar)bar.style.width=pct+'%';
+  if(txt)txt.textContent=done+'/'+CHECK_ITEMS.length;
+}
+
+// house checklist
+function toggleCI(hid,cid){
+  const h=houses.find(h=>h.id===hid);if(!h)return;
+  if(!h.checks)h.checks={};
+  h.checks[cid]=!h.checks[cid];
+  const el=document.getElementById('hci-'+hid+'-'+cid);
+  if(el){el.classList.toggle('done',h.checks[cid]);el.querySelector('.cbox').textContent=h.checks[cid]?'✓':'';}
+  updateHCP(hid);sv();
+}
+function updateHCP(hid){
+  const h=houses.find(h=>h.id===hid);if(!h)return;
+  const done=Object.values(h.checks||{}).filter(v=>v).length;
+  const pct=Math.round(done/CHECK_ITEMS.length*100);
+  const bar=document.getElementById('hcp-'+hid);const txt=document.getElementById('hcpt-'+hid);
+  if(bar)bar.style.width=pct+'%';
+  if(txt)txt.textContent=done+'/'+CHECK_ITEMS.length;
+}
+
+// ── 정책 데이터 ──
+const POLICIES=[
+  {e:'🏠',n:'국토부 청년 월세 지원',tag:'월세',type:'월세',sh:'월 최대 20만원 × 24개월 = 최대 480만원 절감',
+   body:`<div class="ib ib-g">💰 <b>이걸 받으면?</b> 월세 55만원 → 35만원. 24개월 최대 480만원 절감</div>
+   <b style="font-size:12px;">✅ 자격 조건 (소득이 핵심!)</b>
+   <div style="font-size:12px;line-height:1.8;margin:6px 0 10px;">
+   • 나이: 만 19~34세<br>• 본인 월 소득 환산액 <b>약 124만원 이하</b> (기준 중위소득 60%) — 취준생·학생 대부분 해당<br>• 재산: 1억 700만원 이하, 자동차 3,557만원 이하<br>• <b>월세 60만원 이하</b> (관리비 제외 순수 월세), 보증금 5000만원 이하<br>• 85㎡(약 25평) 이하, 부모와 따로 거주
+   </div>
+   <b style="font-size:12px;">📋 신청</b>
+   <div style="font-size:12px;line-height:1.7;margin:6px 0 10px;">복지로(bokjiro.go.kr) 또는 주민센터. 2026년 신청기간: 3/30~5/29</div>
+   <a href="https://www.bokjiro.go.kr" target="_blank" style="font-size:12px;color:var(--g);">→ 복지로 바로가기 ↗</a>`},
+  {e:'🏙️',n:'서울시 청년 월세 지원',tag:'월세·서울',type:'월세',sh:'월 최대 20만원 × 12개월 = 최대 240만원',
+   body:`<div class="ib ib-g">💰 국토부 지원과 중복 안 됩니다. 둘 중 더 유리한 것 선택.</div>
+   <div style="font-size:12px;line-height:1.8;margin-bottom:10px;">• 나이: 만 19~39세 (국토부보다 넓음)<br>• 소득: 중위소득 150% 이하 (1인 약 311만원/월 — 웬만하면 해당)<br>• <b>월세 70만원 이하</b>, 재산 3억 5천만원 이하</div>
+   <a href="https://housing.seoul.go.kr" target="_blank" style="font-size:12px;color:var(--g);">→ 서울 주거포털 ↗</a>`},
+  {e:'🛡️',n:'HUG 전세보증보험',tag:'전세 필수',type:'전세',sh:'전세금 못 돌려받으면 HUG가 대신 돌려줘요',
+   body:`<div class="ib ib-r">🚨 <b>전세라면 무조건 가입하세요.</b> 집주인이 보증금 못 돌려줘도 HUG가 대신 줘요.</div>
+   <div style="font-size:12px;line-height:1.8;margin-bottom:10px;">• 임차 개시일 기준 <b>1개월 이내</b> 신청<br>• 보증금: 수도권 7억원 이하<br>• (보증금+근저당)÷집값 ≤ 90% 이하여야 가입 가능<br>• 보험료: 1억 × 0.128% = 약 12만 8천원/년<br>• 위반건축물이면 가입 불가</div>
+   <b style="font-size:12px;">🚨 보증금 못 돌려받으면?</b>
+   <div style="font-size:12px;line-height:1.8;margin:6px 0 10px;">1. 만료 1~2달 전 내용증명 발송<br>2. HUG에 보증금 반환 청구<br>3. 없다면 → 임차권등기명령 신청 (법원)<br>4. 전세사기피해지원단: 1600-7700<br><span style="color:var(--r);font-weight:600;">→ 절대 그냥 나가지 마세요. 나가면 대항력 사라져요.</span></div>
+   <a href="https://www.hug.go.kr" target="_blank" style="font-size:12px;color:var(--g);">→ HUG 바로가기 ↗</a>`},
+  {e:'💳',n:'청년 버팀목 전세자금 대출',tag:'전세 대출',type:'전세',sh:'연 1.8~2.4% — 1억 빌리면 월 약 15~17만원',
+   body:`<div class="ib ib-g">💰 1억 2.1% → 월 이자 약 17만원. 시중 4.5% 기준 연 280만원 절감.</div>
+   <div style="font-size:12px;line-height:1.8;margin-bottom:10px;">• 나이: 만 34세 이하<br>• 소득: 연소득 <b>5,000만원 이하</b><br>• 전세금: 수도권 <b>3억원 이하</b><br>• 한도: 전세금의 70%, 최대 2억원<br>• 금리: 연소득 2000만↓ 1.8% / ~4000만 2.1% / ~5000만 2.4%</div>
+   <a href="https://nhuf.molit.go.kr" target="_blank" style="font-size:12px;color:var(--g);">→ 주택도시기금 포털 ↗</a>`},
+  {e:'🏗️',n:'청년행복주택 / LH 공공임대',tag:'공공임대',type:'공통',sh:'시세 60~80% — 월 20~40만원대 가능',
+   body:`<div class="ib ib-y">📌 조건 충족 안 돼도 한번 보세요. 신청 자체는 무료예요.</div>
+   <div style="font-size:12px;line-height:1.8;margin-bottom:10px;">• 청년행복주택: 대학생·취준생·신혼부부, 시세 60~80%<br>• 소득 기준: 도시근로자 평균소득 100~120% 이하 (약 320~385만원/월)<br>• 청년 매입임대: 시세 50% 이하, 보증금 100~200만원에 월 10~30만원대</div>
+   <div style="background:#f0f7f0;border:1px solid rgba(45,106,79,0.2);border-radius:10px;padding:12px;margin-bottom:10px;">
+     <div style="font-size:12px;font-weight:700;color:var(--g);margin-bottom:8px;">📋 현재 모집 중·예정 단지 확인하기</div>
+     <div style="font-size:11px;color:var(--mu);line-height:1.8;margin-bottom:10px;">실시간 모집 공고는 아래 공식 사이트에서 확인하세요.<br>지역·면적·조건 필터로 내 조건에 맞는 단지를 찾을 수 있어요.</div>
+     <div style="display:flex;flex-direction:column;gap:6px;">
+       <a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?SQ=4" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid rgba(45,106,79,0.25);border-radius:7px;text-decoration:none;">
+         <span style="font-size:16px;">🏠</span>
+         <div><div style="font-size:12px;font-weight:600;color:var(--g);">LH 청년 공공임대 모집공고</div><div style="font-size:10px;color:var(--mu);">apply.lh.or.kr — 현재 모집 중인 단지 목록</div></div>
+         <span style="margin-left:auto;font-size:11px;color:var(--g);">↗</span>
+       </a>
+       <a href="https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_240/list.do" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid rgba(45,106,79,0.25);border-radius:7px;text-decoration:none;">
+         <span style="font-size:16px;">🏙️</span>
+         <div><div style="font-size:12px;font-weight:600;color:var(--g);">SH 서울주택도시공사 모집공고</div><div style="font-size:10px;color:var(--mu);">i-sh.co.kr — 서울 행복주택·청년임대 공고</div></div>
+         <span style="margin-left:auto;font-size:11px;color:var(--g);">↗</span>
+       </a>
+       <a href="https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcList.do" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid rgba(45,106,79,0.25);border-radius:7px;text-decoration:none;">
+         <span style="font-size:16px;">🔍</span>
+         <div><div style="font-size:12px;font-weight:600;color:var(--g);">마이홈 포털 — 전국 통합 검색</div><div style="font-size:10px;color:var(--mu);">myhome.go.kr — 지역·유형별 임대주택 한눈에</div></div>
+         <span style="margin-left:auto;font-size:11px;color:var(--g);">↗</span>
+       </a>
+     </div>
+   </div>`},
+];
+
+// ── 내 정보 (정책 자격 판정용 · 이 브라우저에만 저장) ──
+let prof={};
+function svProf(){try{localStorage.setItem('cgs3-prof',JSON.stringify(prof));}catch(e){}}
+function ldProf(){try{const d=localStorage.getItem('cgs3-prof');if(d)prof=JSON.parse(d);}catch(e){}}
+function P(){
+  const n=v=>(v===''||v==null||isNaN(+v))?null:+v;
+  return{age:n(prof.age),region:prof.region||'',status:prof.status||'',income:n(prof.income),
+    hh:n(prof.hh),apart:prof.apart||'',homeless:prof.homeless||'',assets:n(prof.assets),car:n(prof.car)};
+}
+function profFilled(){const q=P();return q.age!=null||q.income!=null||q.region||q.status||q.apart||q.homeless;}
+function setProf(k,v){prof[k]=v;svProf();renderPolicyList();}
+function renderProfForm(){
+  const w=document.getElementById('prof-wrap');if(!w||w.dataset.done)return;
+  const sel=(k,opts)=>`<select class="psel" onchange="setProf('${k}',this.value)"><option value="">선택 안 함</option>${opts.map(o=>`<option ${prof[k]===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  const num=(k,ph)=>`<input class="fi-num" type="number" placeholder="${ph}" value="${prof[k]??''}" oninput="setProf('${k}',this.value)">`;
+  w.innerHTML=`<div class="card"><h3>👤 내 정보 <span style="font-size:11px;font-weight:400;color:var(--mu);">입력하면 정책이 나에게 맞게 걸러져요</span></h3>
+  <div class="bud-row">
+    <div class="fcard"><div class="fl">만 나이 <span class="funit">세</span></div>${num('age','27')}</div>
+    <div class="fcard"><div class="fl">거주 지역</div>${sel('region',['서울','경기','인천','그 외'])}</div>
+    <div class="fcard"><div class="fl">신분</div>${sel('status',['대학생','취준생','직장인','그 외'])}</div>
+    <div class="fcard"><div class="fl">내 월소득 <span class="funit">만원 (세전, 대략)</span></div>${num('income','100')}</div>
+    <div class="fcard"><div class="fl">같이 사는 사람 <span class="funit">나 포함</span></div>${sel('hh',['1','2','3','4'])}</div>
+    <div class="fcard"><div class="fl">부모와 따로 살아요</div>${sel('apart',['예','아니오'])}</div>
+    <div class="fcard"><div class="fl">무주택자예요</div>${sel('homeless',['예','아니오'])}</div>
+    <div class="fcard"><div class="fl">내 재산 <span class="funit">만원 (선택)</span></div>${num('assets','500')}</div>
+    <div class="fcard"><div class="fl">자동차 가액 <span class="funit">만원 (선택, 없으면 비움)</span></div>${num('car','')}</div>
+  </div>
+  <div class="ib ib-g" style="margin:10px 0 0;">🔒 입력값은 이 브라우저에만 저장돼요. 정확하지 않아도 대략 값이면 충분하고, 주민등록번호·계좌번호는 절대 넣지 마세요.</div></div>`;
+  w.dataset.done='1';
+}
+
+// ── 자격 판정 (기준 숫자는 위 정책 카드에 적힌 값을 그대로 사용) ──
+const PIDS=['molit','seoul','hug','bit','lh'];
+POLICIES.forEach((p,i)=>p.id=PIDS[i]);
+const ICO={ok:'✅',ck:'❓',no:'❌'};
+function contractOf(h){return h.monthly>0?'월세':(h.deposit>0?'전세':null);}
+function evalPol(p,h){
+  const q=P(),c=h?contractOf(h):null,r=[],notes=[];
+  const ok=x=>r.push({t:'ok',x}),ck=x=>r.push({t:'ck',x}),no=x=>r.push({t:'no',x});
+  const age=(a,b)=>q.age==null?ck('만 나이를 입력하면 확인돼요'):(q.age>=a&&q.age<=b)?ok(`만 ${q.age}세 (${a}~${b}세 대상)`):no(`만 ${q.age}세 — ${a}~${b}세만 대상이에요`);
+  const incLe=(max,label,single)=>{
+    if(q.income==null)return ck('월소득을 입력하면 확인돼요');
+    if(single&&q.hh!=null&&q.hh>1)return ck(`가구원 ${q.hh}명이면 소득 기준표가 달라져요 — 공식 사이트에서 확인`);
+    q.income<=max?ok(`월소득 ${N(q.income)}만 ≤ ${label} 약 ${N(max)}만`):no(`월소득 ${N(q.income)}만 > ${label} 약 ${N(max)}만`);
+  };
+  const need=type=>{if(!h)return;c==null?ck(`보증금·월세를 입력하면 ${type} 계약인지 확인돼요`):c===type?ok(`${type} 계약`):no(`${type} 계약 전용이에요 (이 집은 ${c})`);};
+  const hv=(val,max,label)=>{if(!h)return;if(c==null)return;val<=max?ok(`${label} ${N(val)}만 ≤ ${N(max)}만`):no(`${label} ${N(val)}만 > 한도 ${N(max)}만`);};
+  switch(p.id){
+    case'molit':
+      age(19,34);incLe(124,'기준',false);
+      q.apart==='예'?ok('부모와 따로 거주'):q.apart==='아니오'?no('부모와 같이 사는 경우는 대상이 아니에요'):ck('부모와 따로 사는지 선택하면 확인돼요');
+      if(q.assets!=null)q.assets<=10700?ok(`재산 ${N(q.assets)}만 ≤ 10,700만`):no(`재산 ${N(q.assets)}만 > 10,700만`);
+      if(q.car!=null)q.car<=3557?ok(`자동차 ${N(q.car)}만 ≤ 3,557만`):no(`자동차 ${N(q.car)}만 > 3,557만`);
+      need('월세');
+      if(h&&c==='월세'){hv(h.monthly,60,'월세');hv(h.deposit,5000,'보증금');}
+      notes.push('집 전용면적 85㎡ 이하인지 매물에서 확인하세요','부모(원가구) 소득·재산 조건이 붙을 수 있어요 — 공식 사이트에서 확인');
+      break;
+    case'seoul':
+      q.region==='서울'?ok('서울 거주'):q.region?no(`서울 거주자 대상이에요 (내 지역: ${q.region})`):ck('거주 지역을 선택하면 확인돼요');
+      age(19,39);incLe(311,'중위소득 150%',true);
+      need('월세');
+      if(h&&c==='월세')hv(h.monthly,70,'월세');
+      if(q.assets!=null)q.assets<=35000?ok(`재산 ${N(q.assets)}만 ≤ 35,000만`):no(`재산 ${N(q.assets)}만 > 35,000만`);
+      notes.push('국토부 청년 월세 지원과 중복 불가 — 둘 중 더 유리한 것 선택');
+      break;
+    case'hug':
+      ok('나이·소득 조건 없음');
+      need('전세');
+      if(h&&c==='전세'){
+        hv(h.deposit,70000,'보증금');
+        if(!h.houseValue)ck('집값을 넣으면 (보증금+근저당)÷집값 ≤ 90% 조건을 확인해요');
+        else{const pc=Math.round((h.deposit+h.mortgage)/h.houseValue*100);pc<=90?ok(`(보증금+근저당)÷집값 ${pc}% ≤ 90%`):no(`(보증금+근저당)÷집값 ${pc}% > 90% — 가입 어려워요`);
+          if(!h.mortgage)notes.push('근저당 0원은 등기부에서 확인한 값인지 다시 보세요');}
+      }
+      notes.push('위반건축물이면 가입 불가 — 건축물대장(정부24)에서 확인','임차 개시일 기준 1개월 이내 신청');
+      break;
+    case'bit':
+      age(0,34);
+      if(q.income==null)ck('월소득을 입력하면 확인돼요');
+      else{const y=q.income*12;y<=5000?ok(`연소득 약 ${N(y)}만 ≤ 5,000만`):no(`연소득 약 ${N(y)}만 > 5,000만`);
+        if(y<=5000)notes.push(`예상 금리: 연 ${y<=2000?'1.8':y<=4000?'2.1':'2.4'}% (연소득 구간 기준)`);}
+      q.homeless==='예'?ok('무주택자'):q.homeless==='아니오'?no('무주택자 대상이에요'):ck('무주택 여부를 선택하면 확인돼요');
+      need('전세');
+      if(h&&c==='전세'){hv(h.deposit,30000,'전세금');
+        if(h.deposit>0)notes.push(`대출 한도 추정: 전세금의 70% = 약 ${N(Math.min(h.deposit*0.7,20000))}만원 (최대 2억)`);}
+      break;
+    case'lh':
+      q.status==='대학생'||q.status==='취준생'?ok(`신분: ${q.status}`):q.status?ck(`신분(${q.status})은 공고마다 대상이 달라요`):ck('신분을 선택하면 확인돼요');
+      if(q.income==null)ck('월소득을 입력하면 확인돼요');
+      else if(q.hh!=null&&q.hh>1)ck(`가구원 ${q.hh}명이면 소득 기준이 달라져요 — 공고에서 확인`);
+      else q.income<=320?ok(`월소득 ${N(q.income)}만 ≤ 약 320만 (도시근로자 평균 100%)`):q.income<=385?ck(`월소득 ${N(q.income)}만 — 320~385만 구간은 공고별로 달라요`):no(`월소득 ${N(q.income)}만 > 약 385만 (120%)`);
+      q.homeless==='예'?ok('무주택자'):q.homeless==='아니오'?no('무주택자 대상이에요'):ck('무주택 여부를 선택하면 확인돼요');
+      if(h)notes.push('이 매물과는 별개 — 공공임대 공고의 집에 따로 신청하는 제도예요 (대안으로 참고)');
+      notes.push('공고마다 소득·자산 기준이 달라 신청 전 공고문을 꼭 확인하세요');
+      break;
+  }
+  const st=r.some(x=>x.t==='no')?'no':r.some(x=>x.t==='ck')?'ck':'ok';
+  return{st,r,notes};
+}
+function polCard(p,e,small){
+  const lab={ok:['pill-ok','✅ 해당 가능성 높음'],ck:['pill-ck','❓ 확인 필요'],no:['pill-no','❌ 해당 없음']}[e.st];
+  const why=e.st==='no'?(e.r.find(x=>x.t==='no').x):p.sh;
+  const rs=`<div class="rsn">${e.r.map(x=>`<div><span>${ICO[x.t]}</span><span>${x.x}</span></div>`).join('')}</div>`
+    +(e.notes.length?`<div class="ib ib-y">${e.notes.map(n=>'📌 '+n).join('<br>')}</div>`:'');
+  return`<div class="pcard"><div class="pcard-head" onclick="this.closest('.pcard').classList.toggle('open')"><span style="font-size:${small?18:20}px;flex-shrink:0;">${p.e}</span><div style="flex:1;"><div style="font-size:${small?12:13}px;font-weight:700;">${p.n} <span class="pill ${lab[0]}">${lab[1]}</span></div><div style="font-size:11px;color:var(--mu);margin-top:3px;">${why}</div></div><span class="ptog">▼</span></div><div class="pcard-body">${rs}${p.body}</div></div>`;
+}
+function groupedPolicies(h,small,hideNo){
+  const ev=POLICIES.map(p=>({p,e:evalPol(p,h)}));
+  const G=[['ok','✅ 신청 가능성이 높은 정책'],['ck','❓ 확인이 더 필요한 정책'],['no','❌ 해당 없는 정책 (이유 보기)']];
+  let html='';
+  G.forEach(([k,t])=>{if(hideNo&&k==='no')return;const li=ev.filter(x=>x.e.st===k);if(li.length)html+=`<div class="csec">${t} ${li.length}</div>`+li.map(x=>polCard(x.p,x.e,small)).join('');});
+  return{html,cnt:G.map(([k])=>ev.filter(x=>x.e.st===k).length)};
+}
+function renderPolicyList(){
+  const wrap=document.getElementById('policy-wrap'),sum=document.getElementById('policy-sum');if(!wrap)return;
+  const g=groupedPolicies(null,false);
+  wrap.innerHTML=g.html;
+  sum.innerHTML=profFilled()?`<div class="ib ib-g">👤 내 정보 기준 → ✅ ${g.cnt[0]}개 · ❓ ${g.cnt[1]}개 · ❌ ${g.cnt[2]}개 <br><span style="font-size:11px;">집 조건(월세·보증금 등)은 각 집의 '정책' 탭에서 함께 판정해요.</span></div>`
+    :`<div class="ib ib-y">👆 내 정보를 입력하면 정책이 나에게 맞게 걸러져요. 아직은 모두 '확인 필요'로 보여요.</div>`;
+}
+function renderPolicy(){renderProfForm();renderPolicyList();}
+
+// house policy panel — 내 정보 + 이 집의 보증금·월세 등을 함께 판정
+function renderHPolicy(id){
+  const el=document.getElementById('hpolicy-'+id);
+  if(!el)return;
+  const h=houses.find(h=>Number(h.id)===Number(id));
+  if(!h){el.innerHTML='';return;}
+  const g=groupedPolicies(h,true,true),c=contractOf(h);
+  const top=`<div class="ib ib-y">💡 2026년 기준. 공식 사이트에서 확인하세요.</div>`
+    +(profFilled()?'':`<div class="ib ib-r">👤 '정책 지원' 탭에서 <b>내 정보</b>를 입력하면 더 정확해져요.</div>`)
+    +`<div class="ib ib-g">🏠 이 집 기준: ${c?`<b>${c}</b> · 보증금 ${N(h.deposit||0)}만${h.monthly>0?` · 월세 ${N(h.monthly)}만`:''}`:'보증금·월세를 입력하면 집 조건까지 판정해요'}<br>✅ ${g.cnt[0]}개 · ❓ ${g.cnt[1]}개</div>`;
+  el.innerHTML=top+(g.html||`<div class="empty" style="padding:30px 10px;"><div class="ei">🗂️</div><p>이 집 조건으로 받을 수 있는 정책이 없어요.<br><span style="font-size:12px;">보증금·월세나 '정책 지원'의 내 정보를 바꿔 보세요.</span></p></div>`);
+}
+// htab policy 클릭 시 렌더
+document.addEventListener('click',e=>{
+  const ht=e.target.closest('.htab');
+  if(ht&&ht.id&&ht.id.includes('-policy')){
+    const id=parseInt(ht.id.split('-')[1]);
+    setTimeout(()=>renderHPolicy(id),0);
+  }
+});
+
+// ── 메모·별점 ──
+function setRating(hid,r){
+  const h=houses.find(h=>h.id===hid);if(!h)return;
+  h.rating=r;sv();
+  for(let i=1;i<=5;i++){const s=document.getElementById('hstar-'+hid+'-'+i);if(s)s.classList.toggle('on',r>=i);}
+  const lbl=document.getElementById('hrl-'+hid);
+  if(lbl)lbl.textContent=['','별로','그냥 그래','나쁘진 않아','괜찮아','강력 추천'][r]||'';
+}
+function saveMemo(hid,v){const h=houses.find(h=>h.id===hid);if(h){h.memo=v;sv();}}
+
+// ── 비교 (카드고릴라식: 집을 열로 놓고 모든 정보를 한 표로) ──
+let cmpOff=new Set(),cmpDiff=false;
+function cmpToggle(id){cmpOff.has(id)?cmpOff.delete(id):cmpOff.add(id);renderCompare();}
+function cmpSetDiff(v){cmpDiff=v;renderCompare();}
+const f1=v=>(Math.round(v*10)/10).toLocaleString('ko-KR');
+const RK={illegal:{'해당 없음':0,'해당 (위반)':2},moveReg:{'가능':0,'불가':2},hugOk:{'가능':0,'불가':2},
+  prior:{'없음':0,'있음':2},owner:{'확인함':0,'대리인 (위임장 필요)':1,'미확인':2},
+  parking:{'가능 (무료)':0,'가능 (유무료 미확인)':0.5,'가능 (유료)':1,'불가':2},pet:{'가능':0,'협의 가능':1,'불가':2}};
+function cmpTotal(h){const loan=(h.monthly>0||!h.deposit)?0:h.deposit*0.021/12;return(h.monthly||0)+(h.mgmt||0)+(h.util||0)+loan;}
+function cmpRows(sel){
+  const I=h=>h.info||{};
+  const money=(k,lowGood=true)=>h=>{const v=h[k];return{v:v>0?N(v)+'만':'—',r:v>0?(lowGood?v:-v):null};};
+  const cat=(k,map)=>h=>{const x=I(h)[k];const un=x&&I(h).src&&I(h).src[k];return{v:x?esc(x)+(un?'<div style="font-size:10px;font-weight:400;color:var(--mu);">매물 표기·미확인</div>':''):'—',r:x&&map[x]!=null?map[x]:null,raw:x||''};};
+  const txt=k=>h=>({v:esc(I(h)[k])||'—',r:null});
+  const nu=(k,unit,dir)=>h=>{const x=parseFloat(I(h)[k]);return{v:x>=0&&I(h)[k]!==''&&I(h)[k]!=null?N(x)+unit:'—',r:x>=0&&I(h)[k]!==''&&I(h)[k]!=null?dir*x:null};};
+  const R=[];
+  const sec=t=>R.push({sec:t});
+  const row=(l,f)=>R.push({l,f});
+  sec('💰 비용');
+  row('보증금',money('deposit'));
+  row('월세',h=>({v:h.monthly>0?N(h.monthly)+'만':(h.deposit>0?'전세':'—'),r:h.monthly>0?h.monthly:(h.deposit>0?0:null)}));
+  row('관리비',h=>({v:h.mgmt>0?N(h.mgmt)+'만':'—',r:h.mgmt>0?h.mgmt:null}));
+  row('공과금',h=>({v:h.util>0?N(h.util)+'만':'—',r:h.util>0?h.util:null}));
+  row('월 지출 합계',h=>{const t=cmpTotal(h);return{v:t>0?f1(t)+'만':'—',r:t>0?t:null};});
+  if(hasBud()){
+    row('예산 대비(보증금)',h=>{if(!h.deposit)return{v:'—',r:null};const d=h.deposit-bud.deposit;return{v:d===0?'예산과 같음':(d>0?'+':'−')+N(Math.abs(d))+'만',r:d};});
+    row('예산 대비(월 지출)',h=>{const t=cmpTotal(h);if(!(t>0))return{v:'—',r:null};const d=Math.round((t-budTotal())*10)/10;return{v:d===0?'예산과 같음':(d>0?'+':'−')+f1(Math.abs(d))+'만',r:d};});
+  }
+  sec('🛡️ 안전');
+  row('위험도',h=>({v:{safe:'✅ 안전',warn:'⚠️ 주의',danger:'🚨 위험'}[h.riskLevel]||'—',r:{safe:0,warn:1,danger:2}[h.riskLevel]??null}));
+  row('(보증금+근저당)÷집값',h=>{if(!(h.houseValue>0&&h.deposit>0))return{v:'—',r:null};const p=Math.round((h.deposit+h.mortgage)/h.houseValue*100);return{v:p+'%'+(h.sample&&h.sample.houseValue?' (샘플)':''),r:p};});
+  row('근저당',h=>({v:h.mortgage>0?N(h.mortgage)+'만':'—',r:h.mortgage>0?h.mortgage:null}));
+  row('위반건축물',cat('illegal',RK.illegal));
+  row('전입신고',cat('moveReg',RK.moveReg));
+  row('HUG 보증보험',cat('hugOk',RK.hugOk));
+  row('선순위 임차인',cat('prior',RK.prior));
+  row('임대인=소유자',cat('owner',RK.owner));
+  sec('🏠 집 정보');
+  row('건물·단지명',txt('propName'));
+  row('중개 부동산',txt('agency'));
+  row('주소',txt('addr_'));
+  R[R.length-1].f=h=>({v:esc(h.addr)||'—',r:null});
+  row('종류',h=>({v:esc(h.btype)||'—',r:null}));
+  row('건축물 용도',txt('bldUse'));
+  row('총 세대수',nu('households','세대',0));
+  row('방 구조',txt('layout'));
+  row('전용면적',h=>{const x=parseFloat(I(h).exArea);return x>0?{v:N(x)+'㎡ ('+(x/3.3058).toFixed(1)+'평)',r:-x}:{v:'—',r:null};});
+  row('계약면적',h=>{const x=parseFloat(I(h).contractArea);return x>0?{v:N(x)+'㎡',r:-x}:{v:'—',r:null};});
+  row('층',h=>{const i=I(h);if(!i.floor)return{v:'—',r:null};const ft=i.floorType&&i.floorType!=='지상'?i.floorType+' ':'';
+    const r=(i.floorType==='반지하'||i.floorType==='지하')?2:(+i.floor===1&&(!i.floorType||i.floorType==='지상'))?1:0;
+    return{v:ft+i.floor+'층'+(i.totalFloors?' / '+i.totalFloors+'층':''),r};});
+  row('방향',txt('dir'));
+  row('준공 연도',h=>{const y=parseFloat(I(h).built);return y>0?{v:y+'년',r:-y}:{v:'—',r:null};});
+  row('난방',txt('heating'));
+  row('욕실 수',nu('bath','개',-1));
+  row('입주 가능',h=>({v:I(h).moveNow?'즉시':(I(h).moveIn||'—'),r:null}));
+  sec('🅿️ 생활');
+  row('주차',cat('parking',RK.parking));
+  row('반려동물',cat('pet',RK.pet));
+  row('옵션 개수',h=>{const n=Object.values(I(h).opts||{}).filter(x=>x).length;return{v:n?n+'개':'—',r:n?-n:null};});
+  const allOpts=[...new Set(sel.flatMap(h=>Object.keys(I(h).opts||{}).filter(k=>I(h).opts[k])))];
+  const order=OPT_GROUPS.flatMap(g=>g[1]);
+  allOpts.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  allOpts.forEach(o=>row(o,h=>({v:(I(h).opts||{})[o]?'<span style="color:var(--g);font-weight:700;">✔</span>':'<span style="color:var(--bd);">—</span>',r:null,raw:(I(h).opts||{})[o]?'1':'0'})));
+  sec('🚇 교통');
+  row('지하철역',h=>({v:esc(I(h).subway)||'—',r:null}));
+  row('역까지 도보',nu('subwayMin','분',1));
+  row('버스정류장',h=>({v:esc(I(h).bus)||'—',r:null}));
+  row('정류장까지 도보',nu('busMin','분',1));
+  row('통근·통학',nu('commute','분',1));
+  sec('📝 평가');
+  row('임장 완료',h=>{const d=Object.values(h.checks||{}).filter(v=>v).length;return{v:Math.round(d/CHECK_ITEMS.length*100)+'%',r:-d};});
+  row('만족도',h=>({v:h.rating?'⭐'.repeat(h.rating):'—',r:h.rating?-h.rating:null}));
+  if(profFilled())row('받을 수 있는 정책',h=>{const e=POLICIES.map(p=>evalPol(p,h).st);const o=e.filter(x=>x==='ok').length,c=e.filter(x=>x==='ck').length;return{v:`✅ ${o} · ❓ ${c}`,r:-o};});
+  row('정보 입력률',h=>{const[n,t]=infoCount(h);return{v:Math.round(n/t*100)+'%',r:null};});
+  return R;
+}
+function renderCompare(){
+  const el=document.getElementById('compare-wrap');
+  if(!el)return;
+  if(!houses.length){el.innerHTML='<div class="empty"><div class="ei">⚖️</div><p>집을 2개 이상 추가하면 비교 가능합니다</p></div>';return;}
+  if(houses.length<2){el.innerHTML='<div class="empty"><div class="ei">➕</div><p>집이 1개예요. 하나 더 추가하면 비교할 수 있어요</p></div>';return;}
+  const sel=houses.filter(h=>!cmpOff.has(h.id));
+  const ctl=`<div class="cmp-ctl"><span style="font-size:12px;color:var(--mu);font-weight:600;">비교할 집</span>${houses.map(h=>`<div class="oc ${cmpOff.has(h.id)?'':'on'}" onclick="cmpToggle(${h.id})">${esc(h.name)}</div>`).join('')}
+    <label style="margin-left:auto;font-size:12px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;"><input type="checkbox" ${cmpDiff?'checked':''} onchange="cmpSetDiff(this.checked)"> 차이나는 것만 보기</label></div>`;
+  if(sel.length<2){el.innerHTML=ctl+'<div class="empty"><div class="ei">☝️</div><p>비교할 집을 2개 이상 선택해 주세요</p></div>';return;}
+  const rows=cmpRows(sel);
+  let body='',pending=null,shown=0;
+  rows.forEach(rw=>{
+    if(rw.sec){pending=rw.sec;return;}
+    const vals=sel.map(h=>rw.f(h));
+    const key=v=>v.raw!=null?v.raw:v.v;
+    if(cmpDiff&&new Set(vals.map(key)).size<=1)return;
+    if(pending){body+=`<tr class="sec"><td colspan="${sel.length+1}">${pending}</td></tr>`;pending=null;}
+    const rk=vals.map(v=>v.r).filter(x=>x!=null);
+    const mn=Math.min(...rk),mx=Math.max(...rk),hl=rk.length>=2&&mn!==mx;
+    body+=`<tr><td class="l">${rw.l}</td>${vals.map(v=>`<td class="${hl&&v.r===mn?'best':hl&&v.r===mx?'worst':''}">${v.v}</td>`).join('')}</tr>`;
+    shown++;
+  });
+  if(!shown)body=`<tr><td colspan="${sel.length+1}" style="padding:24px;color:var(--mu);">차이나는 항목이 없어요</td></tr>`;
+  const head=`<tr><th class="l" style="background:#FDFAF5;"></th>${sel.map(h=>{
+    const pb=h.platform?`<span class="pill pill-y">${PFL[h.platform]||h.platform}</span>`:'';
+    const ub=h.url?` <a class="url-btn" href="${esc(h.url)}" target="_blank" rel="noopener">매물 ↗</a>`:'';
+    return`<th class="ch"><div class="cmp-ph" data-hid="${h.id}">사진 없음</div><div class="cmp-nm">${esc(h.name)}</div><div>${pb}${ub}</div></th>`;}).join('')}</tr>`;
+  const scores=sel.map(h=>{
+    let sc=0;if(h.riskLevel==='safe')sc+=3;else if(h.riskLevel==='warn')sc+=1;else if(h.riskLevel==='danger')sc-=2;
+    sc+=h.rating||0;sc+=Math.round(Object.values(h.checks||{}).filter(v=>v).length/CHECK_ITEMS.length*3);return sc;});
+  const bi=scores.indexOf(Math.max(...scores));
+  const win=scores.some(x=>x>0)?`<div class="ib ib-g" style="margin-top:14px;">🏆 <b>${esc(sel[bi].name)}</b>이 위험도·임장완료율·만족도 종합으로 가장 좋은 점수예요. <span style="font-size:11px;">(참고용 · 비용·위치는 반영 안 됨)</span></div>`:'';
+  el.innerHTML=ctl+`<div class="ib ib-y">💡 <b style="color:var(--g);">초록</b>은 그 줄에서 가장 좋은 쪽, <b style="color:var(--r);">빨강</b>은 가장 나쁜 쪽이에요. 비용·거리는 낮을수록, 면적·옵션·준공연도는 높을수록 좋게 봐요. 전세의 '월 지출 합계'에는 전세 대출이자(연 2.1% 가정)가 포함돼요. 비어 있으면 집 카드의 <b>정보</b> 탭에서 채우세요.</div>
+  <div class="cmp-wrap"><table class="cmp" style="min-width:${92+sel.length*140}px;">${head}${body}</table></div>${win}`;
+  photoAll().then(li=>{document.querySelectorAll('.cmp-ph').forEach(e=>{const r=li.find(x=>x.hid===Number(e.dataset.hid));const h=houses.find(x=>x.id===Number(e.dataset.hid));if(r)e.innerHTML=`<img src="${r.data}">`;else if(h&&h.photoUrls&&h.photoUrls[0]){e.innerHTML=`<img referrerpolicy="no-referrer" src="${esc(h.photoUrls[0])}" onerror="this.remove()">`;}});}).catch(()=>{});
+}
+
+// ── wish toggle ──
+function tw(el){
+  el.classList.toggle('done');
+  const b=el.querySelector('.wbox');
+  if(b)b.textContent=el.classList.contains('done')?'✓':'';
+}
+
+// ── 숫자 포맷 ──
+function N(n){return Math.round(n).toLocaleString('ko-KR');}
+
+// ── 초기화 ──
+ld();ldBud();ldProf();
+renderPlatforms();renderBudgetForm();
+renderList();
+document.getElementById('scl-txt').textContent='0/'+CHECK_ITEMS.length;
+</script>
+</body>
+</html>

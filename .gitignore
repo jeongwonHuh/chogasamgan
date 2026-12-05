@@ -1,0 +1,11 @@
+# 인증키(절대 올리면 안 돼요)
+.env
+*.env
+
+# macOS·편집기 잡파일
+.DS_Store
+
+# 예전 버전·문서(공개 저장소에는 올리지 않음)
+초가삼간 *.html
+초가삼간 앱.md
+chogasamgan-mvp/

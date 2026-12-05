@@ -2041,7 +2041,7 @@ async function acctDel(){
   const links=[];
   if(FEEDBACK_URL)links.push(`<a href="${esc(FEEDBACK_URL)}" target="_blank" rel="noopener">💬 의견 보내기</a>`);
   if(REPO_URL)links.push(`<a href="${esc(REPO_URL)}" target="_blank" rel="noopener">GitHub ↗</a>`);
-  f.innerHTML=(HOSTED?'🔒 입력한 정보(보증금·집 정보 등)는 <b>내 브라우저에만 저장</b>되고 서버로 보내지 않아요. 브라우저 데이터를 지우면 사라져요.<br>':'')
+  f.innerHTML=(HOSTED?'🔒 로그인하지 않으면 입력한 정보(보증금·집 정보 등)는 <b>내 브라우저에만 저장</b>되고 서버로 보내지 않아요. 로그인하면 <b>내 정보와 예산만</b> 계정에 저장돼요(집 목록·사진은 제외).<br>':'')
     +'법률·금융 자문이 아니에요. 계약 전에는 등기부등본·건축물대장을 꼭 직접 확인하세요.'
     +(links.length?'<br>'+links.join(' · '):'');
   if(HOSTED){ // Vercel 방문 통계(Vercel에서 Web Analytics를 켜면 집계돼요. 개인을 식별하지 않아요)

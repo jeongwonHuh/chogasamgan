@@ -448,7 +448,7 @@ PLATFORMS.forEach(p=>PFL[p.key]=p.name);
 const HOSTED=location.protocol!=='file:'&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const PUBLIC_DATA_MODE=location.protocol==='file:'?'mock':HOSTED?'web':'real';   // 'mock'(가상) | 'web'(공개 사이트) | 'real'(내 컴퓨터 서버)
 // ↓ 공개할 때 채워 넣으세요 (비어 있으면 해당 버튼은 숨겨져요)
-const FEEDBACK_URL='';   // 예: 구글 폼 주소
+const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLScUwFn8mxihI3yrpe-zGpbDATpCuR9mfum0-m9eQvBKUx2gmA/viewform';
 const REPO_URL='';       // 예: https://github.com/내아이디/chogasamgan
 const PUBLIC_DATA_ENDPOINT='/api/public-data';
 function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
@@ -1524,6 +1524,9 @@ const POLICIES=[
 let prof={};
 function svProf(){try{localStorage.setItem('cgs3-prof',JSON.stringify(prof));}catch(e){}}
 function ldProf(){try{const d=localStorage.getItem('cgs3-prof');if(d)prof=JSON.parse(d);}catch(e){}}
+// 거주 지역: 값은 짧은 이름(정책 판정에 사용), 화면에는 정식 이름
+const REGIONS=[['서울','서울특별시'],['부산','부산광역시'],['대구','대구광역시'],['인천','인천광역시'],['광주','광주광역시'],['대전','대전광역시'],['울산','울산광역시'],['세종','세종특별자치시'],['경기','경기도'],['강원','강원특별자치도'],['충북','충청북도'],['충남','충청남도'],['전북','전북특별자치도'],['전남','전라남도'],['경북','경상북도'],['경남','경상남도'],['제주','제주특별자치도']];
+const STATUSES=['대학생','대학원생','취준생','직장인','자영업·프리랜서','군 복무 중','그 외'];
 function P(){
   const n=v=>(v===''||v==null||isNaN(+v))?null:+v;
   return{age:n(prof.age),region:prof.region||'',status:prof.status||'',income:n(prof.income),
@@ -1537,13 +1540,16 @@ function setProf(k,v){prof[k]=v;svProf();polChecked=false;renderPolicyList();} /
 function checkPolicies(){polChecked=true;renderPolicyList();}
 function renderProfForm(){
   const w=document.getElementById('prof-wrap');if(!w||w.dataset.done)return;
-  const sel=(k,opts)=>`<select class="psel" onchange="setProf('${k}',this.value)"><option value="">선택 안 함</option>${opts.map(o=>`<option ${prof[k]===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  // opts: '값' 또는 ['값','화면에 보이는 이름']. 예전에 저장한 값이 목록에 없으면(예: '그 외') 그대로 남겨 둬요.
+  const sel=(k,opts)=>{const L=opts.map(o=>Array.isArray(o)?o:[o,o]);
+    if(prof[k]&&!L.some(o=>o[0]===prof[k]))L.push([prof[k],prof[k]]);
+    return `<select class="psel" onchange="setProf('${k}',this.value)"><option value="">선택 안 함</option>${L.map(([v,t])=>`<option value="${esc(v)}" ${prof[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;};
   const num=(k,ph)=>`<input class="fi-num" type="number" placeholder="${ph}" value="${prof[k]??''}" oninput="setProf('${k}',this.value)">`;
   w.innerHTML=`<div class="card"><h3>👤 내 정보 <span style="font-size:11px;font-weight:400;color:var(--mu);">입력하면 정책이 나에게 맞게 걸러져요</span></h3>
   <div class="bud-row">
     <div class="fcard"><div class="fl">만 나이 <span class="funit">세</span></div>${num('age','27')}</div>
-    <div class="fcard"><div class="fl">거주 지역</div>${sel('region',['서울','경기','인천','그 외'])}</div>
-    <div class="fcard"><div class="fl">신분</div>${sel('status',['대학생','취준생','직장인','그 외'])}</div>
+    <div class="fcard"><div class="fl">거주 지역</div>${sel('region',REGIONS)}</div>
+    <div class="fcard"><div class="fl">신분</div>${sel('status',STATUSES)}<div class="funit" style="margin-top:4px;line-height:1.5;">자영업·프리랜서는 소득 증빙 방식이 달라서 정책마다 따로 확인해야 해요.</div></div>
     <div class="fcard"><div class="fl">내 월소득 <span class="funit">만원 (세전, 대략)</span></div>${num('income','100')}</div>
     <div class="fcard"><div class="fl">같이 사는 사람 <span class="funit">나 포함</span></div>${sel('hh',['1','2','3','4'])}</div>
     <div class="fcard"><div class="fl">부모와 따로 살아요</div>${sel('apart',['예','아니오'])}</div>

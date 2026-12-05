@@ -188,6 +188,15 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--dk);
   font-family:inherit;border:none;cursor:pointer;margin-top:8px;}
 .btn-r{background:var(--r);color:#fff;}
 .btn-r:hover{background:#a93226;}
+/* 로그인(내 정보 저장) */
+.nav-top{position:relative;}
+#acct-chip{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--bd,#d9d0c2);background:#fff;color:inherit;cursor:pointer;font-family:inherit;display:none;}
+#acct-panel{position:fixed;right:14px;top:58px;width:min(330px,calc(100vw - 28px));background:#fff;border:1px solid #d9d0c2;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.16);padding:14px;font-size:12.5px;line-height:1.6;z-index:60;display:none;}
+#acct-panel input[type=email]{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d9d0c2;border-radius:8px;font-size:14px;font-family:inherit;margin:8px 0 2px;}
+#acct-panel button{width:100%;padding:10px;border-radius:8px;border:none;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:6px;background:var(--r,#c0392b);color:#fff;}
+#acct-panel button.sub{background:#f1ece3;color:#444;}
+#acct-panel button.dng{background:#fff;color:#c0392b;border:1px solid #e3b5ae;}
+#acct-panel .am{font-size:11.5px;color:#7a7266;margin-top:8px;}
 
 /* empty */
 .empty{text-align:center;padding:50px 20px;color:var(--mu);}
@@ -260,7 +269,9 @@ table.cmp td.worst{background:var(--rl);color:var(--r);font-weight:700;}
       초가삼간 <small>初家三年</small>
       <span>처음 집 잘 구하면 3년은 간다</span>
     </div>
+    <button id="acct-chip" type="button" onclick="acctToggle()">☁️ 로그인</button>
   </div>
+  <div id="acct-panel"></div>
   <div class="nav-tabs">
     <div class="ntab on" id="nt-list" onclick="go('list')">🏠 집 목록</div>
     <div class="ntab" id="nt-checklist" onclick="go('checklist')">✅ 임장 체크리스트</div>
@@ -320,6 +331,10 @@ table.cmp td.worst{background:var(--rl);color:var(--r);font-weight:700;}
       <div class="fl" style="margin-top:12px;">📍 자주 가는 곳 <span class="funit">(학교, 직장 등. 장소명이나 주소를 입력)</span></div>
       <div id="pl-row" style="display:flex;flex-direction:column;gap:8px;margin:8px 0 6px;"></div>
       <button class="mini-btn" type="button" onclick="addPlace()" style="margin:0 0 12px;">+ 장소 추가</button>
+      <div style="display:flex;align-items:center;gap:10px;margin:2px 0 10px;flex-wrap:wrap;">
+        <button class="mini-btn" type="button" id="bd-save" onclick="saveBudNow()" style="margin:0;font-weight:700;">💾 저장</button>
+        <span class="funit" id="bd-save-msg" style="min-height:14px;"></span>
+      </div>
       <div class="bud-sum" id="bd-sum">예산을 입력하면 집마다 '예산 대비 얼마나 차이 나는지'가 보여요.</div>
       <div class="ib ib-g" style="margin:10px 0 0;">✅ 예산은 새로 추가하는 집에 미리 채워지고(집이 <b>월세</b>면 월세 예산, <b>전세</b>면 전세 예산), 이미 있는 집도 비어 있는 칸은 채워집니다. 집마다 실제 금액을 직접 고치면 그 칸은 내가 쓴 값이 우선이에요.</div>
     </div>
@@ -451,6 +466,15 @@ const PUBLIC_DATA_MODE=location.protocol==='file:'?'mock':HOSTED?'web':'real';  
 const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLScUwFn8mxihI3yrpe-zGpbDATpCuR9mfum0-m9eQvBKUx2gmA/viewform';
 const REPO_URL='';       // 예: https://github.com/내아이디/chogasamgan
 const PUBLIC_DATA_ENDPOINT='/api/public-data';
+// ── 로그인(Supabase) · 내 정보를 기기 간에 이어 쓰기 ──
+// 아래 주소와 publishable 키는 공개돼도 되는 값이에요(접근은 DB의 RLS 규칙이 막아요). 비밀 키(secret)는 절대 여기에 넣지 마세요.
+const SB_URL='https://ucljometihgiirinkzyd.supabase.co';
+const SB_KEY='sb_publishable_PSEnY2N_zB9kDBJDnE0Trg_jVCzK0nL';
+let sb=null,cloudUser=null,cloudTimer=null,cloudApplying=false,acctMsgTxt='';
+function cloudPush(){ // 내 정보·예산이 바뀌면 잠깐 뒤 서버에 저장 (로그인했을 때만)
+  if(!cloudUser||!sb||cloudApplying)return;
+  clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPushNow,1500);
+}
 function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function seeded(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function mockPublicData(addr,type){
@@ -884,9 +908,16 @@ const BFJ=['jDeposit','jCash','jMgmt','jUtil'];            // 전세용 예산 �
 const BFM=['mPrice','mCash','mMgmt','mUtil'];              // 매매용 예산 칸
 const DEF_UTIL=10; // 공과금을 안 적었을 때 쓰는 '일반 추정'(만원). 통계가 아니라 대략값이에요. 바꾸려면 이 숫자만 고치세요.
 let bud={deposit:0,monthly:0,mgmt:0,util:0,jDeposit:0,jCash:0,jMgmt:0,jUtil:0,mPrice:0,mCash:0,mMgmt:0,mUtil:0};
-function svBud(){try{localStorage.setItem('cgs3-bud',JSON.stringify(bud));}catch(e){}}
+function svBud(){try{localStorage.setItem('cgs3-bud',JSON.stringify(bud));}catch(e){}cloudPush();}
 function ldBud(){try{const d=localStorage.getItem('cgs3-bud');if(d)bud=Object.assign(bud,JSON.parse(d));}catch(e){}
   if(bud.inet){bud.util=(bud.util||0)+bud.inet;}delete bud.inet;}
+function saveBudNow(){ // 입력 즉시 자동 저장되지만, 누르면 확실히 저장하고 결과를 알려줘요
+  const msg=document.getElementById('bd-save-msg');
+  svBud();svPlaces();
+  const t=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  if(msg)msg.textContent='이 브라우저에 저장했어요 · '+t;
+  if(cloudUser&&sb){clearTimeout(cloudTimer);cloudPushNow().then(()=>{if(msg)msg.textContent=acctMsgTxt.startsWith('저장됨')?'저장했어요 (내 계정에도 저장됨) · '+t:acctMsgTxt;});}
+}
 // 전세 예산: 보증금 − 내 돈 = 대출. 내 돈을 안 적으면 null(→ 보증금 전액 대출로 가정)
 function jLoanBud(){return(bud.jDeposit>0&&bud.jCash>0)?Math.max(0,bud.jDeposit-bud.jCash):null;}
 function budOf(t){return t==='j'?{deposit:bud.jDeposit,monthly:0,mgmt:bud.jMgmt,util:bud.jUtil,loan:jLoanBud()}
@@ -998,7 +1029,7 @@ async function fillRoute(id){
 let budMode='w';
 const BUD_HINT={w:'',j:'대출을 받아서라도 더 큰 보증금을 원하면 여기에',m:'집을 사려는 경우 (대출로 부족한 돈을 마련)'};
 function setBudMode(m){
-  budMode=(m==='j'||m==='m')?m:'w';try{localStorage.setItem('cgs3-budmode',budMode);}catch(e){}
+  budMode=(m==='j'||m==='m')?m:'w';try{localStorage.setItem('cgs3-budmode',budMode);}catch(e){}cloudPush();
   const show=(id,on)=>{const e=document.getElementById(id);if(e)e.style.display=on?'':'none';};
   show('bd-w',budMode==='w');show('bd-j',budMode==='j');show('bd-m',budMode==='m');
   show('bd-jloan',budMode==='j');show('bd-mloan',budMode==='m');
@@ -1522,7 +1553,7 @@ const POLICIES=[
 
 // ── 내 정보 (정책 자격 판정용 · 이 브라우저에만 저장) ──
 let prof={};
-function svProf(){try{localStorage.setItem('cgs3-prof',JSON.stringify(prof));}catch(e){}}
+function svProf(){try{localStorage.setItem('cgs3-prof',JSON.stringify(prof));}catch(e){}cloudPush();}
 function ldProf(){try{const d=localStorage.getItem('cgs3-prof');if(d)prof=JSON.parse(d);}catch(e){}}
 // 거주 지역: 값은 짧은 이름(정책 판정에 사용), 화면에는 정식 이름
 const REGIONS=[['서울','서울특별시'],['부산','부산광역시'],['대구','대구광역시'],['인천','인천광역시'],['광주','광주광역시'],['대전','대전광역시'],['울산','울산광역시'],['세종','세종특별자치시'],['경기','경기도'],['강원','강원특별자치도'],['충북','충청북도'],['충남','충청남도'],['전북','전북특별자치도'],['전남','전라남도'],['경북','경상북도'],['경남','경상남도'],['제주','제주특별자치도']];
@@ -1912,6 +1943,98 @@ houses.forEach(h=>{if(!h.util&&!(h.auto&&h.auto.util)){if(!h.auto)h.auto={};h.ut
 renderPlatforms();renderBudgetForm();
 renderList();
 document.getElementById('scl-txt').textContent='0/'+CHECK_ITEMS.length;
+// ── 로그인 · 저장 ──
+const PROF_KEYS=['age','region','status','income','hh','apart','homeless','assets','car'];
+function cloudData(){ // 서버로 보내는 건 이 목록뿐이에요 (집 목록·사진·자주 가는 곳은 보내지 않아요)
+  const p={};PROF_KEYS.forEach(k=>{if(prof[k]!==undefined&&prof[k]!=='')p[k]=prof[k];});
+  const b={};Object.keys(bud).forEach(k=>{if(typeof bud[k]==='number'&&isFinite(bud[k]))b[k]=bud[k];});
+  return{v:1,prof:p,bud:b,budMode};
+}
+function hasLocalData(){return !!profFilled()||Object.values(bud).some(v=>typeof v==='number'&&v>0);}
+async function cloudPushNow(){
+  if(!cloudUser||!sb)return;
+  const {error}=await sb.from('profiles').upsert({user_id:cloudUser.id,data:cloudData(),updated_at:new Date().toISOString()});
+  acctMsgTxt=error?'저장하지 못했어요: '+error.message:'저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  acctRender();
+}
+function applyRemote(r){
+  cloudApplying=true;
+  try{
+    prof={};PROF_KEYS.forEach(k=>{if(r.prof&&r.prof[k]!==undefined)prof[k]=r.prof[k];});
+    Object.keys(bud).forEach(k=>{bud[k]=(r.bud&&typeof r.bud[k]==='number')?r.bud[k]:0;});
+    svProf();svBud();
+    BFW.concat(BFJ,BFM).forEach(k=>{const el=document.getElementById('bd-'+k);if(el)el.value=bud[k]||'';});
+    const pw=document.getElementById('prof-wrap');if(pw)pw.dataset.done='';
+    renderProfForm();renderBudgetForm();
+    setBudMode(r.budMode||'w');
+    polChecked=false;renderPolicyList();renderList();
+  }finally{cloudApplying=false;}
+}
+async function cloudSync(){
+  const {data,error}=await sb.from('profiles').select('data').eq('user_id',cloudUser.id).maybeSingle();
+  if(error){acctMsgTxt='불러오지 못했어요: '+error.message;acctRender();return;}
+  if(!data){if(hasLocalData())await cloudPushNow();else{acctMsgTxt='로그인됐어요. 입력하면 자동으로 저장돼요.';acctRender();}return;}
+  const r=data.data||{};
+  if(!hasLocalData()){applyRemote(r);acctMsgTxt='저장된 내 정보를 불러왔어요';}
+  else if(JSON.stringify(r.prof||{})===JSON.stringify(cloudData().prof)&&JSON.stringify(r.bud||{})===JSON.stringify(cloudData().bud)){acctMsgTxt='저장된 내용과 같아요';}
+  else if(confirm('서버에 저장된 내 정보가 있어요.\n\n[확인] 서버에 저장된 값으로 바꾸기\n[취소] 이 기기의 값을 서버에 덮어쓰기')){applyRemote(r);acctMsgTxt='저장된 내 정보를 불러왔어요';}
+  else await cloudPushNow();
+  acctRender();
+}
+function cloudLib(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(new Error('로그인 도구를 불러오지 못했어요 (인터넷 연결 확인)'));document.head.appendChild(s);});}
+async function cloudInit(){
+  if(sb)return;
+  await cloudLib();
+  sb=window.supabase.createClient(SB_URL,SB_KEY);
+  sb.auth.onAuthStateChange((ev,session)=>{
+    const u=session&&session.user||null;
+    if(u&&(!cloudUser||cloudUser.id!==u.id)){cloudUser=u;acctRender();setTimeout(cloudSync,0);}
+    else if(!u&&cloudUser){cloudUser=null;acctRender();}
+    if(ev==='SIGNED_IN'&&/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+  });
+}
+function acctToggle(){
+  const p=document.getElementById('acct-panel');if(!p)return;
+  const open=p.style.display==='block';p.style.display=open?'none':'block';
+  if(!open){acctRender();cloudInit().catch(e=>{acctMsgTxt=e.message;acctRender();});}
+}
+function acctRender(){
+  const chip=document.getElementById('acct-chip'),p=document.getElementById('acct-panel');if(!chip||!p)return;
+  chip.textContent=cloudUser?'☁️ 저장 중':'☁️ 로그인';
+  const m=acctMsgTxt?`<div class="am">${esc(acctMsgTxt)}</div>`:'';
+  if(cloudUser){
+    p.innerHTML=`<b>로그인됨</b><div class="am" style="margin-top:2px;word-break:break-all;">${esc(cloudUser.email||(cloudUser.user_metadata&&(cloudUser.user_metadata.name||cloudUser.user_metadata.nickname||cloudUser.user_metadata.full_name))||'카카오 계정')}</div>
+    <div class="am">내 정보(나이·소득·지역 등)와 내 예산이 바뀔 때마다 자동으로 저장돼요. 집 목록과 사진은 저장하지 않아요.</div>${m}
+    <button class="sub" onclick="acctOut()">로그아웃</button>
+    <button class="dng" onclick="acctDel()">서버에 저장된 내 정보 삭제</button>`;
+  }else{
+    p.innerHTML=`<b>로그인하면 내 정보가 이어져요</b>
+    <div class="am" style="margin-top:2px;">나이·소득 같은 정보를 매번 다시 입력하지 않아도 돼요. 다른 기기에서도 그대로 불러와요.</div>
+    <button onclick="acctOAuth('google')" style="background:#fff;color:#333;border:1px solid #d9d0c2;">G&nbsp; Google로 계속하기</button>
+    <button onclick="acctOAuth('kakao')" style="background:#FEE500;color:#191919;">💬&nbsp; 카카오로 계속하기</button>${m}
+    <div class="am">🔒 저장되는 것: 로그인 계정 정보(구글은 이메일, 카카오는 닉네임), 내 정보(나이·지역·신분·소득·가구·재산)와 예산. 주민등록번호·계좌번호는 받지 않아요. 로그인하지 않으면 지금처럼 이 브라우저에만 저장돼요.</div>`;
+  }
+}
+async function acctOAuth(provider){
+  try{await cloudInit();}catch(e){acctMsgTxt=e.message;acctRender();return;}
+  const opt={redirectTo:location.origin+location.pathname};
+  // 카카오는 Supabase 기본 제공자 대신 직접 만든 'custom:kakao'를 써요(기본 제공자는 이메일 항목을 같이 요청해서 카카오가 막아요)
+  const {error}=await sb.auth.signInWithOAuth({provider:provider==='kakao'?'custom:kakao':provider,options:opt});
+  if(error){acctMsgTxt='로그인을 시작하지 못했어요: '+error.message;acctRender();}
+}
+async function acctOut(){await sb.auth.signOut();cloudUser=null;acctMsgTxt='로그아웃했어요. 이 기기에는 입력값이 남아 있어요.';acctRender();}
+async function acctDel(){
+  if(!confirm('서버에 저장된 내 정보를 삭제할까요?\n(이 기기에 입력한 값은 그대로 남아요)'))return;
+  const {error}=await sb.from('profiles').delete().eq('user_id',cloudUser.id);
+  acctMsgTxt=error?'삭제하지 못했어요: '+error.message:'서버에 저장된 내 정보를 삭제했어요';acctRender();
+}
+(function(){ // 파일로 열었을 땐 로그인을 쓸 수 없어요. 그 외에는 버튼을 보여 주고, 이미 로그인한 적이 있거나 메일 링크로 돌아왔으면 바로 연결해요.
+  if(location.protocol==='file:')return;
+  const chip=document.getElementById('acct-chip');if(chip)chip.style.display='block';
+  let had=false;try{had=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));}catch(e){}
+  if(had||/access_token|error_description/.test(location.hash))cloudInit().catch(()=>{});
+  acctRender();
+})();
 // ── 하단 안내 · (공개 사이트 전용) 방문 집계 ──
 (function(){
   const f=document.getElementById('app-foot');if(!f)return;

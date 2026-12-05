@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 800 800" width="800" height="800" role="img" aria-label="초가삼간 로고">
+  <defs>
+    <clipPath id="card"><rect x="20" y="20" width="760" height="680" rx="44"/></clipPath>
+  </defs>
+  <style>
+    .serif{font-family:"Nanum Myeongjo","Noto Serif KR","Gowun Batang","AppleMyungjo","Batang",serif}
+  </style>
+
+  <!-- 카드 배경 -->
+  <rect x="20" y="20" width="760" height="680" rx="44" fill="#FCEFD9"/>
+
+  <g clip-path="url(#card)">
+    <!-- 언덕 -->
+    <path d="M20 640 C130 590 230 590 330 625 C430 660 540 585 640 612 C700 628 750 625 780 610 L780 700 L20 700 Z" fill="#DCE5C3"/>
+  </g>
+  <rect x="34" y="34" width="732" height="652" rx="34" fill="none" stroke="#E2A867" stroke-width="2.5" stroke-dasharray="7 7"/>
+
+  <!-- 해와 구름 -->
+  <circle cx="150" cy="150" r="42" fill="#EE6A4F"/>
+  <ellipse cx="140" cy="188" rx="62" ry="9" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- 굴뚝 연기 -->
+  <path d="M492 190 C478 160 506 150 494 118 C488 102 498 90 494 76" fill="none" stroke="#E4DCD0" stroke-width="7" stroke-linecap="round"/>
+  <rect x="478" y="190" width="18" height="34" rx="3" fill="#C99A45"/>
+
+  <!-- 초가지붕 -->
+  <path d="M262 262 C268 205 330 168 400 168 C470 168 532 205 538 262 C500 252 300 252 262 262 Z" fill="#E8BE6E" stroke="#C99A45" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#C99A45" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M345 188 C338 212 334 232 332 252"/>
+    <path d="M375 176 C372 205 371 230 371 252"/>
+    <path d="M405 175 C408 205 409 230 409 252"/>
+    <path d="M435 182 C442 208 446 230 448 252"/>
+    <path d="M300 222 C304 234 306 243 307 252"/>
+    <path d="M498 224 C494 235 493 244 492 252"/>
+  </g>
+
+  <!-- 집 몸통(얼굴) -->
+  <rect x="316" y="252" width="168" height="108" rx="14" fill="#F6E7C6" stroke="#D2AE6C" stroke-width="5"/>
+  <circle cx="368" cy="298" r="8" fill="#4A3426"/><circle cx="371" cy="295" r="2.6" fill="#fff"/>
+  <circle cx="432" cy="298" r="8" fill="#4A3426"/><circle cx="435" cy="295" r="2.6" fill="#fff"/>
+  <path d="M385 316 Q400 332 415 316" fill="none" stroke="#4A3426" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="343" cy="322" rx="15" ry="10" fill="#F2A7A7" opacity="0.8"/>
+  <ellipse cx="457" cy="322" rx="15" ry="10" fill="#F2A7A7" opacity="0.8"/>
+  <rect x="300" y="356" width="200" height="10" rx="3" fill="#8A5B3A"/>
+
+  <!-- 글자 -->
+  <text class="serif" x="400" y="474" text-anchor="middle" font-size="112" font-weight="800" fill="#5A3825">초가삼간</text>
+  <text class="serif" x="400" y="534" text-anchor="middle" font-size="32" letter-spacing="14" fill="#B5502F">初家三年</text>
+  <text class="serif" x="400" y="586" text-anchor="middle" font-size="27" fill="#5A3825">처음 잘 구한 집, 3년은 간다.</text>
+
+  <!-- 나무 -->
+  <rect x="104" y="560" width="12" height="62" fill="#9B6A3E"/>
+  <polygon points="110,452 76,520 144,520" fill="#6FA070"/>
+  <polygon points="110,482 66,556 154,556" fill="#6FA070"/>
+
+  <!-- 귤 -->
+  <g>
+    <path d="M668 392 C668 380 672 374 676 370" stroke="#6FA070" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="682" cy="372" rx="9" ry="5" fill="#6FA070" transform="rotate(-25 682 372)"/>
+    <circle cx="662" cy="418" r="24" fill="#F4A340"/>
+    <path d="M722 424 C722 414 726 408 730 404" stroke="#6FA070" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="718" cy="448" r="20" fill="#F4A340"/>
+    <circle cx="684" cy="480" r="22" fill="#EE8A33"/>
+  </g>
+
+  <!-- 낙관 도장 -->
+  <g transform="rotate(8 650 540)">
+    <rect x="620" y="508" width="60" height="64" rx="7" fill="#C8402A"/>
+    <text class="serif" x="650" y="538" text-anchor="middle" font-size="22" fill="#FCEFD9">初</text>
+    <text class="serif" x="650" y="563" text-anchor="middle" font-size="22" fill="#FCEFD9">家</text>
+  </g>
+</svg>

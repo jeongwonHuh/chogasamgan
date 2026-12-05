@@ -927,7 +927,7 @@ function syncBud(h){
 
 // ── 자주 가는 곳 (학교·직장) ──
 let places=[''];
-const PL_EX=['예: 국민대학교 / 서울 성동구 성수로 / 삼성전자 양천캠퍼스','또 다른 장소 (학교·직장 이름이나 주소)'];
+const PL_EX=['예: 국민대학교 / 서울 성동구 성수로 / 삼성전자 수원 캠퍼스','또 다른 장소 (학교·직장 이름이나 주소)'];
 function svPlaces(){try{localStorage.setItem('cgs3-places',JSON.stringify(places));}catch(e){}}
 function ldPlaces(){try{const d=JSON.parse(localStorage.getItem('cgs3-places')||'null');
   if(Array.isArray(d)){places=d.map(x=>String(x||'').trim()).filter(Boolean);}}catch(e){}
